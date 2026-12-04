@@ -1,0 +1,214 @@
+==============================================================================
+Sara Cupcakes — Situação 1 — Evidência S1-DB-02 — Constraints
+==============================================================================
+Gerado em: 04/12/2026 10:34
+Banco: PostgreSQL efêmero (schema.sql + seed.sql)
+Chaves primárias, estrangeiras, únicas e restrições CHECK.
+==============================================================================
+
+Chaves primárias: 12
+Tabela                       | Colunas                        | Constraint
+-----------------------------+--------------------------------+-------------------------------
+admin_users                  | id                             | admin_users_pkey
+business_hours               | id                             | business_hours_pkey
+categories                   | id                             | categories_pkey
+coupons                      | id                             | coupons_pkey
+delivery_slots               | id                             | delivery_slots_pkey
+inventory_movements          | id                             | inventory_movements_pkey
+order_items                  | id                             | order_items_pkey
+order_status_history         | id                             | order_status_history_pkey
+orders                       | id                             | orders_pkey
+product_categories           | product_id, category_id        | product_categories_pkey
+products                     | id                             | products_pkey
+store_settings               | id                             | store_settings_pkey
+
+Chaves estrangeiras: 11
+Tabela                   | Coluna                 | Referencia                 | Constraint                     | On delete
+-------------------------+------------------------+----------------------------+--------------------------------+-------------
+delivery_slots           | order_id               | orders                     | id                             | delivery_slo
+                         |                        |                            |                                | ts_order_id_
+                         |                        |                            |                                | fkey
+inventory_movements      | admin_user_id          | admin_users                | id                             | inventory_mo
+                         |                        |                            |                                | vements_admi
+                         |                        |                            |                                | n_user_id_fk
+                         |                        |                            |                                | ey
+inventory_movements      | order_id               | orders                     | id                             | inventory_mo
+                         |                        |                            |                                | vements_orde
+                         |                        |                            |                                | r_id_fkey
+inventory_movements      | product_id             | products                   | id                             | inventory_mo
+                         |                        |                            |                                | vements_prod
+                         |                        |                            |                                | uct_id_fkey
+order_items              | order_id               | orders                     | id                             | order_items_
+                         |                        |                            |                                | order_id_fke
+                         |                        |                            |                                | y
+order_items              | product_id             | products                   | id                             | order_items_
+                         |                        |                            |                                | product_id_f
+                         |                        |                            |                                | key
+order_status_history     | admin_user_id          | admin_users                | id                             | order_status
+                         |                        |                            |                                | _history_adm
+                         |                        |                            |                                | in_user_id_f
+                         |                        |                            |                                | key
+order_status_history     | order_id               | orders                     | id                             | order_status
+                         |                        |                            |                                | _history_ord
+                         |                        |                            |                                | er_id_fkey
+orders                   | coupon_id              | coupons                    | id                             | orders_coupo
+                         |                        |                            |                                | n_id_fkey
+product_categories       | category_id            | categories                 | id                             | product_cate
+                         |                        |                            |                                | gories_categ
+                         |                        |                            |                                | ory_id_fkey
+product_categories       | product_id             | products                   | id                             | product_cate
+                         |                        |                            |                                | gories_produ
+                         |                        |                            |                                | ct_id_fkey
+
+Constraints UNIQUE: 9
+Tabela                       | Colunas                        | Constraint
+-----------------------------+--------------------------------+-----------------------------------
+admin_users                  | email                          | admin_users_email_key
+business_hours               | weekday                        | business_hours_weekday_key
+categories                   | name                           | categories_name_key
+categories                   | slug                           | categories_slug_key
+coupons                      | code                           | coupons_code_key
+delivery_slots               | slot_date, start_time          | delivery_slots_date_time_key
+order_items                  | order_id, product_id           | order_items_order_product_key
+orders                       | order_number                   | orders_order_number_key
+products                     | slug                           | products_slug_key
+
+Restrições CHECK: 80
+Tabela                   | Constraint                         | Definição
+-------------------------+------------------------------------+---------------------------------------------------------------------------
+admin_users              | admin_users_email_format           | CHECK (((email)::text ~* '^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$'::text))
+admin_users              | admin_users_email_lowercase        | CHECK (((email)::text = lower((email)::text)))
+admin_users              | admin_users_name_not_blank         | CHECK ((btrim((name)::text) <> ''::text))
+admin_users              | admin_users_password_hash_length   | CHECK ((length(password_hash) >= 60))
+admin_users              | admin_users_role_check             | CHECK (((role)::text = 'administrador'::text))
+business_hours           | business_hours_times_aligned       | CHECK (((open_time IS NULL) OR ((EXTRACT(minute FROM open_time) = ANY
+                         |                                    | (ARRAY[(0)::numeric, (30)::numeric])) AND (EXTRACT(second FROM open_time)
+                         |                                    | = (0)::numeric) AND (EXTRACT(minute FROM close_time) = ANY
+                         |                                    | (ARRAY[(0)::numeric, (30)::numeric])) AND (EXTRACT(second FROM close_time)
+                         |                                    | = (0)::numeric))))
+business_hours           | business_hours_times_consistent    | CHECK ((((is_open = false) AND (open_time IS NULL) AND (close_time IS
+                         |                                    | NULL)) OR ((is_open = true) AND (open_time IS NOT NULL) AND (close_time IS
+                         |                                    | NOT NULL) AND (close_time > open_time))))
+business_hours           | business_hours_weekday_range       | CHECK (((weekday >= 0) AND (weekday <= 6)))
+categories               | categories_name_not_blank          | CHECK ((btrim((name)::text) <> ''::text))
+categories               | categories_slug_format             | CHECK (((slug)::text ~ '^[a-z0-9]+(?:-[a-z0-9]+)*$'::text))
+coupons                  | coupons_code_format                | CHECK (((code)::text ~ '^[A-Z0-9_-]{3,40}$'::text))
+coupons                  | coupons_dates                      | CHECK (((expires_at IS NULL) OR (expires_at > starts_at)))
+coupons                  | coupons_max_uses_positive          | CHECK (((max_uses IS NULL) OR (max_uses > 0)))
+coupons                  | coupons_min_order_nonnegative      | CHECK ((min_order_cents >= 0))
+coupons                  | coupons_percent_range              | CHECK ((((type)::text <> 'percentual'::text) OR (value <=
+                         |                                    | (100)::numeric)))
+coupons                  | coupons_type_check                 | CHECK (((type)::text = ANY ((ARRAY['percentual'::character varying,
+                         |                                    | 'valor_fixo'::character varying])::text[])))
+coupons                  | coupons_used_count_nonnegative     | CHECK ((used_count >= 0))
+coupons                  | coupons_used_lte_max               | CHECK (((max_uses IS NULL) OR (used_count <= max_uses)))
+coupons                  | coupons_value_positive             | CHECK ((value > (0)::numeric))
+delivery_slots           | delivery_slots_block_reason        | CHECK (((is_blocked = true) OR (blocked_reason IS NULL)))
+delivery_slots           | delivery_slots_blocked_not_reserve | CHECK ((NOT (is_blocked AND (order_id IS NOT NULL))))
+                         | d                                  |
+delivery_slots           | delivery_slots_capacity_check      | CHECK ((capacity = 1))
+delivery_slots           | delivery_slots_times_check         | CHECK ((end_time > start_time))
+inventory_movements      | inventory_movements_order_link     | CHECK (((((movement_type)::text = ANY ((ARRAY['reserva'::character
+                         |                                    | varying, 'venda'::character varying, 'liberacao_reserva'::character
+                         |                                    | varying, 'devolucao'::character varying])::text[])) AND (order_id IS NOT
+                         |                                    | NULL)) OR (((movement_type)::text = ANY ((ARRAY['reposicao'::character
+                         |                                    | varying, 'ajuste'::character varying])::text[])) AND (order_id IS NULL))))
+inventory_movements      | inventory_movements_quantity_posit | CHECK ((quantity > 0))
+                         | ive                                |
+inventory_movements      | inventory_movements_stock_after_no | CHECK ((stock_after >= 0))
+                         | nnegative                          |
+inventory_movements      | inventory_movements_type_check     | CHECK (((movement_type)::text = ANY ((ARRAY['reserva'::character varying,
+                         |                                    | 'venda'::character varying, 'liberacao_reserva'::character varying,
+                         |                                    | 'reposicao'::character varying, 'ajuste'::character varying,
+                         |                                    | 'devolucao'::character varying])::text[])))
+order_items              | order_items_product_name_not_blank | CHECK ((btrim((product_name)::text) <> ''::text))
+order_items              | order_items_quantity_positive      | CHECK ((quantity > 0))
+order_items              | order_items_unit_price_positive    | CHECK ((unit_price_cents > 0))
+orders                   | orders_cancel_reason_check         | CHECK (((cancel_reason IS NULL) OR ((cancel_reason)::text = ANY
+                         |                                    | ((ARRAY['expirado'::character varying, 'cancelado_pelo_admin'::character
+                         |                                    | varying])::text[]))))
+orders                   | orders_cancel_reason_consistent    | CHECK (((((status)::text = 'cancelado'::text) AND (cancel_reason IS NOT
+                         |                                    | NULL)) OR (((status)::text <> 'cancelado'::text) AND (cancel_reason IS
+                         |                                    | NULL))))
+orders                   | orders_canceled_at_consistent      | CHECK (((((status)::text = 'cancelado'::text) AND (canceled_at IS NOT
+                         |                                    | NULL)) OR (((status)::text <> 'cancelado'::text) AND (canceled_at IS
+                         |                                    | NULL))))
+orders                   | orders_cep_format                  | CHECK ((delivery_cep ~ '^[0-9]{8}$'::text))
+orders                   | orders_coupon_snapshot             | CHECK (((coupon_id IS NULL) = (coupon_code IS NULL)))
+orders                   | orders_customer_email_format       | CHECK (((customer_email)::text ~*
+                         |                                    | '^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$'::text))
+orders                   | orders_customer_phone_format       | CHECK (((customer_phone)::text ~ '^[0-9]{10,15}$'::text))
+orders                   | orders_delivered_at_consistent     | CHECK (((((status)::text = 'entregue'::text) AND (delivered_at IS NOT
+                         |                                    | NULL)) OR (((status)::text <> 'entregue'::text) AND (delivered_at IS
+                         |                                    | NULL))))
+orders                   | orders_delivery_eta_positive       | CHECK ((delivery_estimated_minutes > 0))
+orders                   | orders_delivery_fee_nonnegative    | CHECK ((delivery_fee_cents >= 0))
+orders                   | orders_delivery_times              | CHECK ((delivery_end_time > delivery_start_time))
+orders                   | orders_discount_lte_subtotal       | CHECK ((discount_cents <= subtotal_cents))
+orders                   | orders_discount_nonnegative        | CHECK ((discount_cents >= 0))
+orders                   | orders_expires_after_creation      | CHECK ((expires_at > created_at))
+orders                   | orders_ibge_format                 | CHECK ((delivery_ibge_code ~ '^[0-9]{7}$'::text))
+orders                   | orders_paid_flow_payment           | CHECK ((((status)::text <> ALL ((ARRAY['pago'::character varying,
+                         |                                    | 'em_preparo'::character varying, 'pronto_para_entrega'::character varying,
+                         |                                    | 'saiu_para_entrega'::character varying, 'entregue'::character
+                         |                                    | varying])::text[])) OR ((payment_status)::text = 'aprovado'::text)))
+orders                   | orders_payment_confirmed_at_consis | CHECK (((((payment_status)::text = ANY ((ARRAY['aprovado'::character
+                         | tent                               | varying, 'reembolsado'::character varying])::text[])) AND
+                         |                                    | (payment_confirmed_at IS NOT NULL)) OR (((payment_status)::text = ANY
+                         |                                    | ((ARRAY['pendente'::character varying, 'cancelado'::character
+                         |                                    | varying])::text[])) AND (payment_confirmed_at IS NULL))))
+orders                   | orders_payment_method_check        | CHECK (((payment_method)::text = 'pix'::text))
+orders                   | orders_payment_status_check        | CHECK (((payment_status)::text = ANY ((ARRAY['pendente'::character
+                         |                                    | varying, 'aprovado'::character varying, 'cancelado'::character varying,
+                         |                                    | 'reembolsado'::character varying])::text[])))
+orders                   | orders_pending_payment_consistent  | CHECK ((((status)::text <> 'aguardando_pagamento'::text) OR
+                         |                                    | ((payment_status)::text = 'pendente'::text)))
+orders                   | orders_state_format                | CHECK ((delivery_state ~ '^[A-Z]{2}$'::text))
+orders                   | orders_status_check                | CHECK (((status)::text = ANY ((ARRAY['aguardando_pagamento'::character
+                         |                                    | varying, 'pago'::character varying, 'em_preparo'::character varying,
+                         |                                    | 'pronto_para_entrega'::character varying, 'saiu_para_entrega'::character
+                         |                                    | varying, 'entregue'::character varying, 'cancelado'::character
+                         |                                    | varying])::text[])))
+orders                   | orders_subtotal_nonnegative        | CHECK ((subtotal_cents >= 0))
+orders                   | orders_total_formula               | CHECK ((total_cents = ((subtotal_cents - discount_cents) +
+                         |                                    | delivery_fee_cents)))
+orders                   | orders_total_nonnegative           | CHECK ((total_cents >= 0))
+order_status_history     | order_status_history_actor_check   | CHECK (((changed_by_type)::text = ANY ((ARRAY['cliente'::character
+                         |                                    | varying, 'sistema'::character varying, 'administrador'::character
+                         |                                    | varying])::text[])))
+order_status_history     | order_status_history_from_status_c | CHECK (((from_status IS NULL) OR ((from_status)::text = ANY
+                         | heck                               | ((ARRAY['aguardando_pagamento'::character varying, 'pago'::character
+                         |                                    | varying, 'em_preparo'::character varying, 'pronto_para_entrega'::character
+                         |                                    | varying, 'saiu_para_entrega'::character varying, 'entregue'::character
+                         |                                    | varying, 'cancelado'::character varying])::text[]))))
+order_status_history     | order_status_history_to_status_che | CHECK (((to_status)::text = ANY ((ARRAY['aguardando_pagamento'::character
+                         | ck                                 | varying, 'pago'::character varying, 'em_preparo'::character varying,
+                         |                                    | 'pronto_para_entrega'::character varying, 'saiu_para_entrega'::character
+                         |                                    | varying, 'entregue'::character varying, 'cancelado'::character
+                         |                                    | varying])::text[])))
+products                 | products_description_not_blank     | CHECK ((btrim(description) <> ''::text))
+products                 | products_ingredients_not_blank     | CHECK ((btrim(ingredients) <> ''::text))
+products                 | products_name_not_blank            | CHECK ((btrim((name)::text) <> ''::text))
+products                 | products_price_positive            | CHECK ((price_cents > 0))
+products                 | products_reserved_lte_stock        | CHECK ((reserved_quantity <= stock_quantity))
+products                 | products_reserved_nonnegative      | CHECK ((reserved_quantity >= 0))
+products                 | products_slug_format               | CHECK (((slug)::text ~ '^[a-z0-9]+(?:-[a-z0-9]+)*$'::text))
+products                 | products_stock_nonnegative         | CHECK ((stock_quantity >= 0))
+store_settings           | store_settings_advance_window      | CHECK (((max_advance_days * 24) > min_advance_hours))
+store_settings           | store_settings_eta_positive        | CHECK ((delivery_estimated_minutes > 0))
+store_settings           | store_settings_expiration_positive | CHECK ((order_expiration_minutes > 0))
+store_settings           | store_settings_fee_nonnegative     | CHECK ((delivery_fee_cents >= 0))
+store_settings           | store_settings_ibge_format         | CHECK ((ibge_code ~ '^[0-9]{7}$'::text))
+store_settings           | store_settings_max_advance_positiv | CHECK ((max_advance_days > 0))
+                         | e                                  |
+store_settings           | store_settings_min_advance_nonnega | CHECK ((min_advance_hours >= 0))
+                         | tive                               |
+store_settings           | store_settings_min_order_nonnegati | CHECK ((min_order_cents >= 0))
+                         | ve                                 |
+store_settings           | store_settings_pix_holder_not_blan | CHECK ((btrim((pix_holder_name)::text) <> ''::text))
+                         | k                                  |
+store_settings           | store_settings_pix_key_not_blank   | CHECK ((btrim((pix_key)::text) <> ''::text))
+store_settings           | store_settings_singleton           | CHECK ((id = 1))
+store_settings           | store_settings_slot_interval       | CHECK ((slot_interval_minutes = 30))
+store_settings           | store_settings_state_format        | CHECK ((state ~ '^[A-Z]{2}$'::text))
+store_settings           | store_settings_whatsapp_format     | CHECK (((whatsapp)::text ~ '^[0-9]{10,15}$'::text))

@@ -1,0 +1,72 @@
+==============================================================================
+Sara Cupcakes — Situação 1 — Evidência S1-DB-03 — Seed demonstrativo
+==============================================================================
+Gerado em: 04/12/2026 10:34
+Banco: PostgreSQL efêmero (schema.sql + seed.sql)
+Contagens, catálogo, configuração de entrega, horários, cupom e administrador.
+==============================================================================
+
+Contagens por tabela
+Tabela                         | Registros
+-------------------------------+-------------
+admin_users                    | 1
+business_hours                 | 7
+categories                     | 4
+coupons                        | 1
+delivery_slots                 | 468
+inventory_movements            | 0
+order_items                    | 0
+orders                         | 0
+order_status_history           | 0
+product_categories             | 6
+products                       | 5
+store_settings                 | 1
+
+Catálogo — 5 produtos, sendo 1 com estoque zero e ainda visível (is_active = true)
+Produto                      | Preço (centavos) | Estoque   | Reservado | Disponível | Situação   | Ativo   | Categorias
+-----------------------------+----------------+-----------+-----------+------------+------------+---------+-------------------------------
+Chocolate Belga              | 1000           | 15        | 0         | 15         | disponivel | True    | Tradicional
+Sem Glúten de Limão          | 1100           | 0         | 0         | 0          | esgotado   | True    | Sem Glúten
+Morango com Cream Cheese     | 1150           | 12        | 0         | 12         | disponivel | True    | Tradicional
+Red Velvet                   | 1200           | 10        | 0         | 10         | disponivel | True    | Premium, Tradicional
+Vegano de Coco               | 1250           | 8         | 0         | 8          | disponivel | True    | Vegano
+
+Configuração da loja e da entrega
+Campo                            | Valor
+---------------------------------+-----------------------------------------
+store_name                       | Sara Cupcakes
+city                             | Araucária
+state                            | PR
+ibge_code                        | 4101804
+delivery_fee_cents               | 800
+delivery_estimated_minutes       | 60
+pix_key                          | chave-pix-exemplo@exemplo.com
+pix_holder_name                  | Sara Ribeiro de Lima Mendes Pinto
+whatsapp                         | 5541999999999
+order_expiration_minutes         | 30
+min_advance_hours                | 2
+max_advance_days                 | 30
+min_order_cents                  | 0
+slot_interval_minutes            | 30
+time_zone                        | America/Sao_Paulo
+
+Horário de funcionamento (0 = domingo)
+Weekday    | Aberto     | Abertura     | Fechamento
+-----------+------------+--------------+-------------
+0          | False      |              |
+1          | True       | 09:00:00     | 18:00:00
+2          | True       | 09:00:00     | 18:00:00
+3          | True       | 09:00:00     | 18:00:00
+4          | True       | 09:00:00     | 18:00:00
+5          | True       | 09:00:00     | 18:00:00
+6          | True       | 09:00:00     | 18:00:00
+
+Cupom demonstrativo
+Código         | Tipo         | Valor      | Mínimo (centavos) | Máx. usos  | Usos     | Ativo
+---------------+--------------+------------+------------------+------------+----------+--------
+BEMVINDO10     | percentual   | 10.00      | 0                | 100        | 0        | True
+
+Administrador inicial (hash não é exibido)
+Nome                 | E-mail                             | Papel            | Ativo   | Hash bcrypt
+---------------------+------------------------------------+------------------+---------+-------------
+Administrador        | admin@saracupcakes.com.br          | administrador    | True    | True

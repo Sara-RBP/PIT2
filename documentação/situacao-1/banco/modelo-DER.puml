@@ -1,0 +1,239 @@
+@startuml
+' Sara Cupcakes — Modelo entidade-relacionamento (notação IE / pés de galinha)
+hide methods
+hide stereotypes
+skinparam linetype ortho
+skinparam shadowing false
+skinparam entity {
+  BackgroundColor #FFFDF9
+  BorderColor #8B5E3C
+  HeaderBackgroundColor #F3E3D3
+}
+
+entity "categories" as categories {
+  * id : uuid <<PK>>
+  --
+  * name : varchar(80) <<UK>>
+  * slug : varchar(80) <<UK>>
+  description : text
+  created_at : timestamptz
+  updated_at : timestamptz
+}
+
+entity "products" as products {
+  * id : uuid <<PK>>
+  --
+  * name : varchar(120)
+  * slug : varchar(140) <<UK>>
+  * description : text
+  * ingredients : text
+  * price_cents : integer
+  * stock_quantity : integer
+  * reserved_quantity : integer
+  * available_quantity : integer <<generated>>
+  image_url : text
+  * is_active : boolean
+  created_at : timestamptz
+  updated_at : timestamptz
+}
+
+entity "product_categories" as product_categories {
+  * product_id : uuid <<PK, FK>>
+  * category_id : uuid <<PK, FK>>
+  --
+  created_at : timestamptz
+}
+
+entity "coupons" as coupons {
+  * id : uuid <<PK>>
+  --
+  * code : varchar(40) <<UK>>
+  * type : varchar(20)
+  * value : numeric(10,2)
+  * min_order_cents : integer
+  max_uses : integer
+  * used_count : integer
+  * starts_at : timestamptz
+  expires_at : timestamptz
+  * is_active : boolean
+  created_at : timestamptz
+  updated_at : timestamptz
+}
+
+entity "business_hours" as business_hours {
+  * id : uuid <<PK>>
+  --
+  * weekday : smallint <<UK>>
+  * is_open : boolean
+  open_time : time
+  close_time : time
+  created_at : timestamptz
+  updated_at : timestamptz
+}
+
+entity "store_settings" as store_settings {
+  * id : smallint <<PK>>
+  --
+  * store_name : varchar(120)
+  * city : varchar(100)
+  * state : char(2)
+  * ibge_code : char(7)
+  * delivery_fee_cents : integer
+  * delivery_estimated_minutes : integer
+  * pix_key : varchar(140)
+  * pix_holder_name : varchar(140)
+  * whatsapp : varchar(20)
+  * order_expiration_minutes : integer
+  * min_advance_hours : integer
+  * max_advance_days : integer
+  * min_order_cents : integer
+  * slot_interval_minutes : integer
+  * time_zone : varchar(40)
+  updated_at : timestamptz
+}
+
+entity "orders" as orders {
+  * id : uuid <<PK>>
+  * order_number : bigint <<UK, identity>>
+  --
+  * customer_name : varchar(120)
+  * customer_email : varchar(160)
+  * customer_phone : varchar(20)
+  * delivery_cep : char(8)
+  * delivery_street : varchar(160)
+  * delivery_number : varchar(20)
+  delivery_complement : varchar(80)
+  * delivery_neighborhood : varchar(80)
+  * delivery_city : varchar(100)
+  * delivery_state : char(2)
+  * delivery_ibge_code : char(7)
+  * delivery_fee_cents : integer
+  * delivery_estimated_minutes : integer
+  * delivery_date : date
+  * delivery_start_time : time
+  * delivery_end_time : time
+  * subtotal_cents : integer
+  * discount_cents : integer
+  * total_cents : integer
+  coupon_id : uuid <<FK>>
+  coupon_code : varchar(40)
+  * payment_method : varchar(20)
+  * payment_status : varchar(20)
+  * status : varchar(30)
+  cancel_reason : varchar(30)
+  * expires_at : timestamptz
+  payment_confirmed_at : timestamptz
+  canceled_at : timestamptz
+  delivered_at : timestamptz
+  created_at : timestamptz
+  updated_at : timestamptz
+}
+
+entity "order_items" as order_items {
+  * id : uuid <<PK>>
+  --
+  * order_id : uuid <<FK>>
+  product_id : uuid <<FK>>
+  * product_name : varchar(120)
+  * unit_price_cents : integer
+  * quantity : integer
+  * line_total_cents : integer <<generated>>
+  created_at : timestamptz
+}
+
+entity "order_status_history" as order_status_history {
+  * id : uuid <<PK>>
+  --
+  * order_id : uuid <<FK>>
+  from_status : varchar(30)
+  * to_status : varchar(30)
+  * changed_by_type : varchar(20)
+  admin_user_id : uuid <<FK>>
+  note : text
+  created_at : timestamptz
+}
+
+entity "inventory_movements" as inventory_movements {
+  * id : uuid <<PK>>
+  --
+  * product_id : uuid <<FK>>
+  order_id : uuid <<FK>>
+  * movement_type : varchar(30)
+  * quantity : integer
+  * stock_after : integer
+  admin_user_id : uuid <<FK>>
+  note : text
+  created_at : timestamptz
+}
+
+entity "admin_users" as admin_users {
+  * id : uuid <<PK>>
+  --
+  * name : varchar(120)
+  * email : varchar(160) <<UK>>
+  * password_hash : text
+  * role : varchar(20)
+  * is_active : boolean
+  last_login_at : timestamptz
+  created_at : timestamptz
+  updated_at : timestamptz
+}
+
+entity "delivery_slots" as delivery_slots {
+  * id : uuid <<PK>>
+  --
+  * slot_date : date
+  * start_time : time
+  * end_time : time
+  * capacity : smallint
+  * is_blocked : boolean
+  blocked_reason : varchar(160)
+  order_id : uuid <<FK, UK parcial>>
+  created_at : timestamptz
+  updated_at : timestamptz
+}
+
+' Relacionamentos
+categories ||--o{ product_categories
+products ||--o{ product_categories
+
+coupons |o--o{ orders
+
+orders ||--|{ order_items
+products |o--o{ order_items
+
+orders ||--o{ order_status_history
+admin_users |o--o{ order_status_history
+
+products ||--o{ inventory_movements
+orders |o--o{ inventory_movements
+admin_users |o--o{ inventory_movements
+
+orders |o--o| delivery_slots
+
+note right of store_settings
+  Singleton (id = 1).
+  Substitui a antiga delivery_zones.
+  Cidade, UF, IBGE, taxa, prazo, PIX,
+  WhatsApp e regras de agendamento.
+end note
+
+note right of products
+  available_quantity é coluna gerada:
+  stock_quantity - reserved_quantity.
+  Produto ativo com 0 continua na vitrine.
+end note
+
+note bottom of orders
+  Snapshot de CEP, IBGE, cidade, UF,
+  taxa e prazo. Pedidos antigos não mudam
+  quando o admin altera store_settings.
+end note
+
+note bottom of delivery_slots
+  Capacidade 1.
+  Índice único parcial em order_id
+  garante no máximo um pedido por slot.
+end note
+
+@enduml
