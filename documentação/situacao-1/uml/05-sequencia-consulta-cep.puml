@@ -1,0 +1,62 @@
+@startuml
+' Sara Cupcakes — Sequência: consulta de CEP e validação por IBGE
+autonumber
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+
+actor "Cliente" as Cliente
+participant "checkout.html" as Page
+participant "DeliveryController" as API
+participant "CepService" as Cep
+participant "ViaCEP" as ViaCEP
+participant "StoreSettingsRepository" as Repo
+database "PostgreSQL" as DB
+
+Cliente -> Page : digita CEP 83702-000
+Page -> API : GET /api/v1/delivery/cep/83702-000
+API -> Cep : validateAndLookup(cep)
+Cep -> Cep : normaliza para 8 dígitos
+
+alt CEP inválido
+  Cep --> API : CEP_INVALIDO
+  API --> Page : 400 { code, message }
+  Page --> Cliente : erro inline
+else CEP válido
+  Cep -> ViaCEP : GET /ws/83702000/json/
+  alt ViaCEP indisponível ou timeout
+    ViaCEP --> Cep : erro / timeout
+    Cep --> API : SERVICO_CEP_INDISPONIVEL
+    API --> Page : 503 { code, message }
+    Page --> Cliente : "Tente novamente em instantes."
+  else CEP não encontrado
+    ViaCEP --> Cep : { "erro": true }
+    Cep --> API : CEP_NAO_ENCONTRADO
+    API --> Page : 404 { code, message }
+    Page --> Cliente : erro inline
+  else CEP encontrado
+    ViaCEP --> Cep : ibge, localidade, uf
+    Cep -> Repo : getSettings()
+    Repo -> DB : SELECT * FROM store_settings WHERE id = 1
+    DB --> Repo : ibge_code, delivery_fee_cents, delivery_estimated_minutes
+    Repo --> Cep : settings
+    alt ibge retornado != settings.ibge_code
+      Cep --> API : ENDERECO_NAO_ATENDIDO
+      API --> Page : 422
+      Page --> Cliente : "No momento realizamos entregas apenas em Araucária/PR."
+    else ibge retornado == settings.ibge_code
+      Cep --> API : dados de entrega
+      API --> Page : 200 { city, state, ibge_code, fee_cents, eta_minutes }
+      Page -> Page : preenche cidade/UF, exibe taxa e prazo
+      Page --> Cliente : endereço aceito
+    end
+  end
+end
+
+note over API
+  O IBGE enviado pelo front-end é ignorado.
+  A validação é refeita no preview e na
+  criação do pedido.
+end note
+
+@enduml

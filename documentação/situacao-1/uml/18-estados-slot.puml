@@ -1,0 +1,32 @@
+@startuml
+' Sara Cupcakes — Estados derivados do slot de entrega
+hide empty description
+skinparam shadowing false
+skinparam state {
+  BackgroundColor #FFFDF9
+  BorderColor #8B5E3C
+  ArrowColor #8B5E3C
+}
+
+[*] --> disponivel : slot gerado
+disponivel --> reservado : pedido criado
+reservado --> disponivel : pedido cancelado ou expirado
+disponivel --> bloqueado : admin bloqueia
+bloqueado --> disponivel : admin desbloqueia
+disponivel --> passado : horário ultrapassado
+reservado --> passado : entrega realizada
+bloqueado --> passado : horário ultrapassado
+passado --> [*]
+
+note right of reservado
+  order_id preenchido.
+  Capacidade 1.
+end note
+
+note bottom
+  Estes estados são derivados na consulta
+  (vw_delivery_slots_public) e não são
+  persistidos como coluna de status.
+end note
+
+@enduml

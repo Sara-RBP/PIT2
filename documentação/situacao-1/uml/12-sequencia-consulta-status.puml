@@ -1,0 +1,38 @@
+@startuml
+' Sara Cupcakes — Sequência: consulta pública de status
+autonumber
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+
+actor "Cliente" as Cliente
+participant "status.html" as Page
+participant "OrderLookupController" as API
+participant "OrderRepository" as Repo
+database "PostgreSQL" as DB
+
+Cliente -> Page : informa número do pedido e e-mail
+Page -> API : POST /api/v1/orders/lookup\n{ order_number, email }
+API -> API : valida formato
+API -> Repo : findByNumberAndEmail(order_number, email)
+Repo -> DB : SELECT orders\nJOIN order_items\nJOIN order_status_history\nWHERE order_number = :n\nAND lower(customer_email) = lower(:email)
+DB --> Repo : pedido, itens e histórico
+
+alt não encontrado
+  Repo --> API : null
+  API --> Page : 404 PEDIDO_NAO_ENCONTRADO
+  Page --> Cliente : "Pedido não encontrado. Confira o número e o e-mail."
+else encontrado
+  Repo --> API : pedido
+  API -> API : monta resposta com status em pt-BR\n(sem endereço completo, telefone ou PIX)
+  API --> Page : 200 { status, status_label, history, items, delivery }
+  Page --> Cliente : linha do tempo e resumo
+end
+
+note over API
+  A consulta exige número + e-mail.
+  Não é possível listar pedidos de outros
+  clientes nem acessar dados sensíveis.
+end note
+
+@enduml

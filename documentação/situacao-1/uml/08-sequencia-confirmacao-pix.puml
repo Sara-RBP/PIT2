@@ -1,0 +1,57 @@
+@startuml
+' Sara Cupcakes — Sequência: confirmação manual do PIX
+autonumber
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+
+actor "Administrador" as Admin
+participant "admin/pedido.html" as Page
+participant "AdminOrderController" as API
+participant "AuthMiddleware" as Auth
+participant "OrderService" as Service
+participant "InventoryService" as Inventory
+database "PostgreSQL" as DB
+
+Admin -> Page : confere comprovante e clica em "Confirmar pagamento"
+Page -> API : PATCH /api/v1/admin/orders/{id}/confirm-payment
+API -> Auth : requireAdmin(session)
+Auth --> API : administrador autorizado
+API -> Service : confirmPayment(order_id, admin_id, note)
+
+Service -> DB : BEGIN
+Service -> DB : SELECT * FROM orders WHERE id = :id FOR UPDATE
+DB --> Service : pedido
+
+alt pedido não encontrado
+  Service -> DB : ROLLBACK
+  Service --> API : PEDIDO_NAO_ENCONTRADO
+  API --> Page : 404
+else status != aguardando_pagamento
+  Service -> DB : ROLLBACK
+  Service --> API : TRANSICAO_INVALIDA
+  API --> Page : 409
+else pedido aguardando pagamento
+  Service -> DB : UPDATE orders\nSET status='pago', payment_status='aprovado',\npayment_confirmed_at=now()\nWHERE id = :id
+  DB --> Service : 1 linha
+
+  Service -> Inventory : registerSale(order)
+  Inventory -> DB : UPDATE products\nSET reserved_quantity = reserved_quantity - qty,\nstock_quantity = stock_quantity - qty
+  DB --> Inventory : 1 linha por item
+  Inventory -> DB : INSERT INTO inventory_movements (venda, stock_after)
+  DB --> Inventory : ok
+
+  Service -> DB : INSERT INTO order_status_history\n(from_status='aguardando_pagamento', to_status='pago',\nchanged_by_type='administrador')
+  Service -> DB : COMMIT
+  Service --> API : pedido pago
+  API --> Page : 200 { status='pago', payment_status='aprovado' }
+  Page --> Admin : "Pagamento confirmado"
+end
+
+note over Inventory
+  A venda consome a reserva e baixa o
+  stock_quantity. O produto continua
+  visível se o saldo chegar a zero.
+end note
+
+@enduml

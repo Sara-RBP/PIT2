@@ -1,0 +1,60 @@
+@startuml
+' Sara Cupcakes — Sequência: configurações da loja e reflexo público
+autonumber
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+
+actor "Administrador" as Admin
+participant "admin/configuracoes.html" as Page
+participant "AdminSettingsController" as API
+participant "SettingsService" as Service
+participant "SlotService" as Slots
+database "PostgreSQL" as DB
+actor "Cliente" as Cliente
+participant "GET /store/public" as PublicAPI
+
+== Leitura ==
+Admin -> Page : abre configurações
+Page -> API : GET /api/v1/admin/settings
+API -> DB : SELECT * FROM store_settings WHERE id = 1
+DB --> API : configuração atual
+API --> Page : 200 { city, state, ibge, fee, eta, pix, whatsapp, ... }
+
+== Atualização ==
+Admin -> Page : altera cidade, IBGE, taxa, prazo, PIX e WhatsApp
+Page -> API : PUT /api/v1/admin/settings
+API -> Service : validateAndSave(payload)
+Service -> Service : valida IBGE (7 dígitos), UF, taxa >= 0,\nprazo > 0, expiração > 0, antecedências e WhatsApp
+
+alt dados inválidos
+  Service --> API : CONFIGURACAO_INVALIDA
+  API --> Page : 422 { details }
+  Page --> Admin : erros inline
+else dados válidos
+  Service -> DB : UPDATE store_settings
+  DB --> Service : ok
+
+  opt horário de funcionamento alterado
+    Service -> Slots : regenerateFutureSlots()
+    Slots -> DB : DELETE/INSERT slots não reservados
+    DB --> Slots : ok
+  end
+
+  Service --> API : configuração salva
+  API --> Page : 200 { settings }
+  Page --> Admin : confirmação
+end
+
+== Reflexo público ==
+Cliente -> PublicAPI : GET /api/v1/store/public
+PublicAPI -> DB : SELECT store_settings, business_hours
+DB --> PublicAPI : cidade, UF, IBGE, taxa, prazo e horários
+PublicAPI --> Cliente : 200 { dados públicos }
+
+note over DB
+  Pedidos antigos mantêm o snapshot de
+  CEP, IBGE, cidade, UF, taxa e prazo.
+end note
+
+@enduml

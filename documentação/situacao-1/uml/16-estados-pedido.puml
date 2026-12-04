@@ -1,0 +1,35 @@
+@startuml
+' Sara Cupcakes — Estados do pedido
+hide empty description
+skinparam shadowing false
+skinparam state {
+  BackgroundColor #FFFDF9
+  BorderColor #8B5E3C
+  ArrowColor #8B5E3C
+}
+
+[*] --> aguardando_pagamento : criar pedido
+aguardando_pagamento --> pago : admin confirma PIX
+aguardando_pagamento --> cancelado : expirar ou cancelar
+pago --> em_preparo : iniciar preparo
+pago --> cancelado : cancelar
+em_preparo --> pronto_para_entrega : finalizar preparo
+em_preparo --> cancelado : cancelar
+pronto_para_entrega --> saiu_para_entrega : despachar
+pronto_para_entrega --> cancelado : cancelar
+saiu_para_entrega --> entregue : confirmar entrega
+entregue --> [*]
+cancelado --> [*]
+
+note right of cancelado
+  Motivo obrigatório:
+  expirado ou cancelado_pelo_admin.
+  Libera estoque, slot e cupom.
+end note
+
+note right of pago
+  payment_status = aprovado.
+  A venda é registrada no estoque.
+end note
+
+@enduml

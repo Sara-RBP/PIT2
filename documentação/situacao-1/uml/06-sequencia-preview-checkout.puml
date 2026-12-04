@@ -1,0 +1,77 @@
+@startuml
+' Sara Cupcakes — Sequência: preview do checkout
+autonumber
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+
+actor "Cliente" as Cliente
+participant "checkout.html" as Page
+participant "CheckoutController" as API
+participant "CheckoutService" as Service
+participant "CepService" as Cep
+participant "ProductRepository" as Products
+participant "CouponService" as Coupons
+participant "SlotService" as Slots
+database "PostgreSQL" as DB
+
+Cliente -> Page : revisa carrinho e clica em "Revisar pedido"
+Page -> API : POST /api/v1/checkout/preview
+API -> API : valida payload
+API -> Service : preview(payload)
+
+Service -> Cep : validateCepAndIbc(cep)
+Cep -> DB : SELECT store_settings
+DB --> Cep : ibge_code, taxa, prazo
+Cep --> Service : entrega válida ou erro
+
+alt CEP fora da área
+  Service --> API : ENDERECO_NAO_ATENDIDO
+  API --> Page : 422 { code, message }
+  Page --> Cliente : erro inline
+else CEP válido
+  Service -> Products : findActiveByIds(items)
+  Products -> DB : SELECT products WHERE is_active = true
+  DB --> Products : produtos, preços, available_quantity
+  Products --> Service : itens
+
+  alt produto esgotado ou quantidade insuficiente
+    Service --> API : PRODUTO_INDISPONIVEL / ESTOQUE_INSUFICIENTE
+    API --> Page : 409 { code, message }
+    Page --> Cliente : ajusta carrinho
+  else estoque ok
+    Service -> Coupons : validate(coupon_code, subtotal)
+    Coupons -> DB : SELECT coupon
+    DB --> Coupons : cupom
+    Coupons --> Service : desconto ou erro
+
+    alt cupom inválido
+      Service --> API : CUPOM_INVALIDO / CUPOM_ESGOTADO
+      API --> Page : 422/409 { code, message }
+      Page --> Cliente : erro inline
+    else cupom ok
+      Service -> Slots : checkAvailability(date, start_time)
+      Slots -> DB : SELECT delivery_slots + store_settings
+      DB --> Slots : slot, antecedência, bloqueio, reserva
+      Slots --> Service : disponível ou erro
+
+      alt slot indisponível
+        Service --> API : SLOT_INDISPONIVEL
+        API --> Page : 409 { code, message }
+        Page --> Cliente : escolhe outro horário
+      else slot ok
+        Service -> Service : calcula subtotal, desconto, taxa e total
+        Service --> API : preview
+        API --> Page : 200 { totals, delivery, coupon, slot, pix }
+        Page --> Cliente : resumo e botão "Finalizar pedido"
+      end
+    end
+  end
+end
+
+note over Service
+  O preview NÃO reserva estoque, slot ou cupom.
+  A reserva acontece somente em POST /orders.
+end note
+
+@enduml

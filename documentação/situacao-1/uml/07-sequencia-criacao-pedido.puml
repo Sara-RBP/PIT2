@@ -1,0 +1,90 @@
+@startuml
+' Sara Cupcakes — Sequência: criação do pedido com PIX manual
+autonumber
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+
+actor "Cliente" as Cliente
+participant "checkout.html" as Page
+participant "OrderController" as API
+participant "CheckoutService" as Service
+participant "CepService" as Cep
+participant "InventoryService" as Inventory
+participant "SlotService" as Slots
+participant "CouponService" as Coupons
+database "PostgreSQL" as DB
+participant "WhatsApp" as WhatsApp
+
+Cliente -> Page : clica em "Finalizar pedido"
+Page -> API : POST /api/v1/orders
+API -> API : valida payload e autenticidade dos dados
+API -> Service : createOrder(payload)
+
+Service -> DB : BEGIN
+Service -> Cep : validateCepAndIbc(cep)
+Cep -> DB : SELECT store_settings
+DB --> Cep : ibge_code, taxa, prazo
+Cep --> Service : entrega válida
+Service -> DB : SELECT products FOR UPDATE
+DB --> Service : produtos e available_quantity
+
+alt estoque insuficiente
+  Service -> DB : ROLLBACK
+  Service --> API : PRODUTO_INDISPONIVEL / ESTOQUE_INSUFICIENTE
+  API --> Page : 409 { code, message }
+else estoque ok
+  Service -> Inventory : reserve(order_draft)
+  Inventory -> DB : UPDATE products\nSET reserved_quantity = reserved_quantity + qty\nWHERE available_quantity >= qty
+  DB --> Inventory : linhas atualizadas
+
+  alt reserva falhou
+    Service -> DB : ROLLBACK
+    Service --> API : ESTOQUE_INSUFICIENTE
+    API --> Page : 409 { code, message }
+  else reserva ok
+    Service -> Coupons : reserveUse(coupon_id)
+    Coupons -> DB : UPDATE coupons\nSET used_count = used_count + 1\nWHERE used_count < max_uses
+    DB --> Coupons : 1 linha
+
+    alt cupom esgotado
+      Service -> DB : ROLLBACK
+      Service --> API : CUPOM_ESGOTADO
+      API --> Page : 409 { code, message }
+    else cupom ok
+      Service -> DB : INSERT INTO orders (snapshot, totais, status='aguardando_pagamento', expires_at)
+      DB --> Service : order_id, order_number
+      Service -> DB : INSERT INTO order_items (snapshot de nome e preço)
+      Service -> Slots : reserve(slot_id, order_id)
+      Slots -> DB : UPDATE delivery_slots\nSET order_id = :order_id\nWHERE id = :slot_id AND order_id IS NULL AND is_blocked = false
+      DB --> Slots : 1 linha
+
+      alt slot ocupado
+        Service -> DB : ROLLBACK
+        Service --> API : SLOT_INDISPONIVEL
+        API --> Page : 409 { code, message }
+      else slot ok
+        Service -> DB : INSERT INTO order_status_history (criação)
+        Service -> DB : INSERT INTO inventory_movements (reserva)
+        Service -> DB : COMMIT
+        Service --> API : order + instruções PIX
+        API --> Page : 201 { order_number, status, pix, whatsapp }
+        Page --> Cliente : redireciona para pedido.html
+        Cliente -> WhatsApp : envia comprovante PIX
+      end
+    end
+  end
+end
+
+note over Service
+  Transação ACID: estoque, slot, cupom,
+  pedido, itens, histórico e movimentos.
+  Qualquer falha reverte tudo.
+end note
+
+note over DB
+  orders guarda snapshot de CEP, IBGE,
+  cidade, UF, taxa e prazo.
+end note
+
+@enduml

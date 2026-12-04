@@ -1,0 +1,62 @@
+@startuml
+' Sara Cupcakes — Atividades: ciclo de vida do pedido
+skinparam shadowing false
+skinparam activity {
+  BackgroundColor #FFFDF9
+  BorderColor #8B5E3C
+  DiamondBackgroundColor #F3E3D3
+  DiamondBorderColor #8B5E3C
+  ArrowColor #8B5E3C
+}
+
+start
+:Pedido criado;
+:Status aguardando_pagamento;
+:Pagamento pendente;
+
+if (PIX confirmado pelo admin?) then (sim)
+  :Status pago;
+  :Pagamento aprovado;
+  :Registra venda no estoque;
+  :Status em_preparo;
+  :Status pronto_para_entrega;
+  :Status saiu_para_entrega;
+  :Status entregue;
+  :Registra delivered_at;
+  stop
+else (não)
+  if (Pedido expirou?) then (sim)
+    :Status cancelado;
+    :Motivo expirado;
+    :Pagamento cancelado;
+    :Libera estoque, slot e cupom;
+    stop
+  else (não)
+    if (Admin cancelou?) then (sim)
+      :Status cancelado;
+      :Motivo cancelado_pelo_admin;
+      if (Pagamento estava aprovado?) then (sim)
+        :Pagamento reembolsado;
+      else (não)
+        :Pagamento cancelado;
+      endif
+      :Libera estoque, slot e cupom;
+      stop
+    else (não)
+      :Pedido segue aguardando pagamento;
+      stop
+    endif
+  endif
+endif
+
+note right
+  Transições permitidas:
+  aguardando_pagamento -> pago | cancelado
+  pago -> em_preparo | cancelado
+  em_preparo -> pronto_para_entrega | cancelado
+  pronto_para_entrega -> saiu_para_entrega | cancelado
+  saiu_para_entrega -> entregue
+  entregue e cancelado são terminais.
+end note
+
+@enduml

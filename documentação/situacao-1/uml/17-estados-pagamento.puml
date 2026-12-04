@@ -1,0 +1,28 @@
+@startuml
+' Sara Cupcakes — Estados do pagamento
+hide empty description
+skinparam shadowing false
+skinparam state {
+  BackgroundColor #FFFDF9
+  BorderColor #8B5E3C
+  ArrowColor #8B5E3C
+}
+
+[*] --> pendente : pedido criado
+pendente --> aprovado : admin confirma PIX
+pendente --> cancelado : expirar ou cancelar antes do pagamento
+aprovado --> reembolsado : cancelar pedido pago
+aprovado --> [*] : pedido entregue
+cancelado --> [*]
+reembolsado --> [*]
+
+note right of aprovado
+  payment_confirmed_at preenchido.
+end note
+
+note right of reembolsado
+  O pedido foi pago e depois cancelado.
+  O reembolso é operacional, fora do sistema.
+end note
+
+@enduml

@@ -1,0 +1,281 @@
+@startuml
+' Sara Cupcakes — Diagrama de classes de domínio
+hide circle
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam class {
+  BackgroundColor #FFFDF9
+  BorderColor #8B5E3C
+  ArrowColor #8B5E3C
+  HeaderBackgroundColor #F3E3D3
+}
+skinparam enum {
+  BackgroundColor #FFF7F2
+  BorderColor #B08968
+}
+
+package "Domínio Sara Cupcakes" {
+
+  class StoreSettings <<singleton>> {
+    - id : smallint = 1
+    - storeName : string
+    - city : string
+    - state : string
+    - ibgeCode : string
+    - deliveryFeeCents : int
+    - deliveryEstimatedMinutes : int
+    - pixKey : string
+    - pixHolderName : string
+    - whatsapp : string
+    - orderExpirationMinutes : int
+    - minAdvanceHours : int
+    - maxAdvanceDays : int
+    - minOrderCents : int
+    - slotIntervalMinutes : int = 30
+    - timeZone : string
+    + isAttended(ibgeCode : string) : boolean
+    + calculateTotal(subtotalCents : int, discountCents : int) : int
+    + isOrderAboveMinimum(subtotalCents : int) : boolean
+  }
+
+  class BusinessHours {
+    - weekday : smallint
+    - isOpen : boolean
+    - openTime : time
+    - closeTime : time
+    + isOpenAt(date : date, time : time) : boolean
+    + lastSlotStart() : time
+  }
+
+  class Category {
+    - id : uuid
+    - name : string
+    - slug : string
+    - description : string
+  }
+
+  class Product {
+    - id : uuid
+    - name : string
+    - slug : string
+    - description : string
+    - ingredients : string
+    - priceCents : int
+    - stockQuantity : int
+    - reservedQuantity : int
+    - availableQuantity : int {readOnly}
+    - imageUrl : string
+    - isActive : boolean
+    + isAvailable() : boolean
+    + canReserve(quantity : int) : boolean
+    + reserve(quantity : int) : void
+    + release(quantity : int) : void
+    + sell(quantity : int) : void
+    + replenish(quantity : int) : void
+  }
+
+  class ProductCategory {
+    - productId : uuid
+    - categoryId : uuid
+  }
+
+  class Coupon {
+    - id : uuid
+    - code : string
+    - type : CouponType
+    - value : decimal
+    - minOrderCents : int
+    - maxUses : int
+    - usedCount : int
+    - startsAt : datetime
+    - expiresAt : datetime
+    - isActive : boolean
+    + isValid(subtotalCents : int, now : datetime) : boolean
+    + calculateDiscount(subtotalCents : int) : int
+    + reserveUse() : boolean
+    + releaseUse() : void
+  }
+
+  class DeliverySlot {
+    - id : uuid
+    - slotDate : date
+    - startTime : time
+    - endTime : time
+    - capacity : smallint = 1
+    - isBlocked : boolean
+    - blockedReason : string
+    - orderId : uuid
+    + isAvailable(now : datetime, minAdvanceHours : int) : boolean
+    + reserve(orderId : uuid) : void
+    + release() : void
+    + block(reason : string) : void
+    + unblock() : void
+  }
+
+  class Order {
+    - id : uuid
+    - orderNumber : long
+    - customerName : string
+    - customerEmail : string
+    - customerPhone : string
+    - deliveryCep : string
+    - deliveryStreet : string
+    - deliveryNumber : string
+    - deliveryComplement : string
+    - deliveryNeighborhood : string
+    - deliveryCity : string
+    - deliveryState : string
+    - deliveryIbgeCode : string
+    - deliveryFeeCents : int
+    - deliveryEstimatedMinutes : int
+    - deliveryDate : date
+    - deliveryStartTime : time
+    - deliveryEndTime : time
+    - subtotalCents : int
+    - discountCents : int
+    - totalCents : int
+    - couponCode : string
+    - paymentMethod : string = "pix"
+    - paymentStatus : PaymentStatus
+    - status : OrderStatus
+    - cancelReason : CancelReason
+    - expiresAt : datetime
+    - paymentConfirmedAt : datetime
+    - canceledAt : datetime
+    - deliveredAt : datetime
+    + calculateTotal() : int
+    + canTransitionTo(newStatus : OrderStatus) : boolean
+    + confirmPayment(admin : AdminUser) : void
+    + cancel(reason : CancelReason, admin : AdminUser) : void
+    + expire() : void
+  }
+
+  class OrderItem {
+    - id : uuid
+    - productName : string
+    - unitPriceCents : int
+    - quantity : int
+    - lineTotalCents : int {readOnly}
+    + calculateLineTotal() : int
+  }
+
+  class OrderStatusHistory {
+    - id : uuid
+    - fromStatus : OrderStatus
+    - toStatus : OrderStatus
+    - changedByType : ActorType
+    - note : string
+    - createdAt : datetime
+  }
+
+  class InventoryMovement {
+    - id : uuid
+    - movementType : InventoryMovementType
+    - quantity : int
+    - stockAfter : int
+    - note : string
+    - createdAt : datetime
+  }
+
+  class AdminUser {
+    - id : uuid
+    - name : string
+    - email : string
+    - passwordHash : string
+    - role : AdminRole = administrador
+    - isActive : boolean
+    - lastLoginAt : datetime
+    + authenticate(password : string) : boolean
+    + isAdmin() : boolean
+  }
+
+  enum OrderStatus {
+    aguardando_pagamento
+    pago
+    em_preparo
+    pronto_para_entrega
+    saiu_para_entrega
+    entregue
+    cancelado
+  }
+
+  enum PaymentStatus {
+    pendente
+    aprovado
+    cancelado
+    reembolsado
+  }
+
+  enum CouponType {
+    percentual
+    valor_fixo
+  }
+
+  enum CancelReason {
+    expirado
+    cancelado_pelo_admin
+  }
+
+  enum InventoryMovementType {
+    reserva
+    venda
+    liberacao_reserva
+    reposicao
+    ajuste
+    devolucao
+  }
+
+  enum AdminRole {
+    administrador
+  }
+
+  enum ActorType {
+    cliente
+    sistema
+    administrador
+  }
+}
+
+' Relacionamentos
+StoreSettings "1" *-- "7" BusinessHours : define
+StoreSettings "1" -- "0..*" DeliverySlot : configura
+StoreSettings "1" ..> "0..*" Order : snapshot
+
+Category "1" -- "0..*" ProductCategory
+Product "1" -- "0..*" ProductCategory
+
+Product "1" -- "0..*" OrderItem
+Order "1" *-- "1..*" OrderItem
+Order "1" *-- "0..*" OrderStatusHistory
+
+Product "1" -- "0..*" InventoryMovement
+Order "0..1" -- "0..*" InventoryMovement
+
+Order "0..1" -- "0..1" DeliverySlot : ocupa
+Coupon "0..1" -- "0..*" Order : aplica
+
+AdminUser "0..1" -- "0..*" OrderStatusHistory : registra
+AdminUser "0..1" -- "0..*" InventoryMovement : executa
+
+Order --> OrderStatus : status
+Order --> PaymentStatus : pagamento
+Order --> CancelReason : motivo
+Coupon --> CouponType : tipo
+InventoryMovement --> InventoryMovementType : tipo
+AdminUser --> AdminRole : papel
+OrderStatusHistory --> ActorType : ator
+
+note right of Product
+  availableQuantity = stockQuantity - reservedQuantity.
+  Produto ativo com availableQuantity = 0
+  continua visível e recebe o selo "Esgotado".
+end note
+
+note bottom of Order
+  Snapshot de entrega, cupom e preços:
+  alterações posteriores no admin não
+  mudam pedidos antigos.
+end note
+
+@enduml

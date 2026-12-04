@@ -1,0 +1,66 @@
+@startuml
+' Sara Cupcakes — Sequência: agenda e bloqueio de slots
+autonumber
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+
+actor "Administrador" as Admin
+participant "admin/agenda.html" as Page
+participant "AdminSlotController" as API
+participant "SlotService" as Service
+participant "BusinessHoursRepository" as Hours
+database "PostgreSQL" as DB
+
+== Consulta da agenda ==
+Admin -> Page : abre agenda
+Page -> API : GET /api/v1/admin/delivery-slots?date_from=...&date_to=...
+API -> Service : listSlots(filters)
+Service -> DB : SELECT delivery_slots\nLEFT JOIN orders\nWHERE slot_date BETWEEN ...
+DB --> Service : slots, reservas e bloqueios
+Service --> API : agenda
+API --> Page : 200 { slots, meta }
+Page --> Admin : tabela de horários
+
+== Alteração do horário de funcionamento ==
+Admin -> Page : altera horário e salva
+Page -> API : PUT /api/v1/admin/business-hours
+API -> API : valida 7 dias, horários múltiplos de 30 min\ne fechamento > abertura
+API -> Hours : save(hours)
+Hours -> DB : UPDATE business_hours
+DB --> Hours : ok
+
+API -> Service : regenerateFutureSlots()
+Service -> DB : DELETE FROM delivery_slots\nWHERE slot_date >= hoje\nAND order_id IS NULL
+DB --> Service : slots não reservados removidos
+Service -> DB : INSERT INTO delivery_slots\n(SELECT ... FROM business_hours ...)
+DB --> Service : novos slots
+Service --> API : quantidade gerada
+API --> Page : 200 { hours, slots_gerados }
+Page --> Admin : confirmação
+
+== Bloqueio manual ==
+Admin -> Page : seleciona slot e bloqueia
+Page -> API : PATCH /api/v1/admin/delivery-slots\n{ slot_ids, is_blocked: true, blocked_reason }
+API -> Service : blockSlots(slot_ids, reason)
+Service -> DB : SELECT order_id FROM delivery_slots\nWHERE id IN (...)
+DB --> Service : order_id
+alt slot com pedido ativo
+  Service --> API : SLOT_INDISPONIVEL
+  API --> Page : 409
+else slot livre
+  Service -> DB : UPDATE delivery_slots\nSET is_blocked = true, blocked_reason = :reason
+  DB --> Service : ok
+  Service --> API : ok
+  API --> Page : 200
+  Page --> Admin : slot bloqueado
+end
+
+note over Service
+  Slots reservados são preservados na
+  regeneração. Bloqueios manuais em slots
+  futuros não reservados podem precisar ser
+  reaplicados após mudança de horário.
+end note
+
+@enduml

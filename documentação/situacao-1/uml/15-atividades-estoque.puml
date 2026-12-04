@@ -1,0 +1,77 @@
+@startuml
+' Sara Cupcakes — Atividades: movimentação de estoque
+skinparam shadowing false
+skinparam activity {
+  BackgroundColor #FFFDF9
+  BorderColor #8B5E3C
+  DiamondBackgroundColor #F3E3D3
+  DiamondBorderColor #8B5E3C
+  ArrowColor #8B5E3C
+}
+
+start
+:Produto com stock_quantity e reserved_quantity;
+:available_quantity = stock_quantity - reserved_quantity;
+
+fork
+  :Pedido criado;
+  :Reserva N unidades;
+  if (available_quantity >= N?) then (sim)
+    :reserved_quantity += N;
+    :Registra movimento reserva;
+    :Pedido aguarda pagamento;
+    if (Pagamento confirmado?) then (sim)
+      :reserved_quantity -= N;
+      :stock_quantity -= N;
+      :Registra movimento venda;
+      :available_quantity recalculado;
+      stop
+    else (não)
+      if (Pedido cancelado/expirado?) then (sim)
+        :reserved_quantity -= N;
+        :Registra movimento liberacao_reserva;
+        :available_quantity recalculado;
+        stop
+      else (não)
+        :Reserva permanece ativa;
+        stop
+      endif
+    endif
+  else (não)
+    :Retorna PRODUTO_INDISPONIVEL / ESTOQUE_INSUFICIENTE;
+    stop
+  endif
+fork again
+  :Admin repõe estoque;
+  :stock_quantity += N;
+  :Registra movimento reposicao;
+  :available_quantity recalculado;
+  :Produto volta a ficar disponível;
+  stop
+fork again
+  :Admin faz ajuste;
+  if (entrada?) then (sim)
+    :stock_quantity += N;
+  else (não)
+    :stock_quantity -= N;
+    if (stock_quantity >= reserved_quantity?) then (sim)
+      :Saldo válido;
+    else (não)
+      :Rejeita ajuste;
+      stop
+    endif
+  endif
+  :Registra movimento ajuste;
+  :available_quantity recalculado;
+  stop
+end fork
+
+note right
+  O estoque nunca fica negativo.
+  A reserva é atômica:
+  UPDATE products
+  SET reserved_quantity = reserved_quantity + N
+  WHERE available_quantity >= N.
+end note
+
+@enduml

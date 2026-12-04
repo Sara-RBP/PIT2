@@ -1,0 +1,61 @@
+@startuml
+' Sara Cupcakes — Diagrama de implantação
+skinparam shadowing false
+skinparam node {
+  BackgroundColor #FFFDF9
+  BorderColor #8B5E3C
+}
+skinparam database {
+  BackgroundColor #F3E3D3
+  BorderColor #8B5E3C
+}
+skinparam cloud {
+  BackgroundColor #FFF7F2
+  BorderColor #B08968
+}
+
+node "Dispositivo do cliente" as ClientDevice {
+  [Navegador\nHTML/CSS/JS] as Browser
+}
+
+node "Vercel\n(front-end estático)" as Vercel {
+  artifact "index.html, produto.html,\ncarrinho.html, checkout.html,\npedido.html, status.html,\nprivacidade.html, 404.html" as PublicSite
+  artifact "admin/*.html\n(login, painel, produtos,\npedidos, cupons, agenda,\nconfigurações)" as AdminSite
+}
+
+node "Railway\n(back-end Flask)" as Railway {
+  component "API REST /api/v1" as API
+  component "Job de expiração" as Job
+}
+
+node "Supabase\n(PostgreSQL 17)" as Supabase {
+  database "Banco de dados\n12 tabelas + RLS" as DB
+}
+
+cloud "ViaCEP" as ViaCEP
+cloud "WhatsApp" as WhatsApp
+
+Browser --> PublicSite : HTTPS
+Browser --> AdminSite : HTTPS
+PublicSite --> API : HTTPS/JSON
+AdminSite --> API : HTTPS/JSON
+API --> DB : TLS/SSL
+Job --> DB : TLS/SSL
+API --> ViaCEP : HTTPS
+Browser --> WhatsApp : link wa.me
+
+note right of Railway
+  Variáveis de ambiente:
+  DATABASE_URL, SECRET_KEY,
+  CORS_ORIGIN, PIX_KEY,
+  WHATSAPP_NUMBER.
+  Nenhum segredo no repositório.
+end note
+
+note bottom of Supabase
+  Backups e migrações versionadas.
+  RLS habilitado; backend usa
+  service_role.
+end note
+
+@enduml

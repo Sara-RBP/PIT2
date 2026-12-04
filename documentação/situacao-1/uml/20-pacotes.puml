@@ -1,0 +1,73 @@
+@startuml
+' Sara Cupcakes — Diagrama de pacotes (MVC)
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam package {
+  BackgroundColor #FFFDF9
+  BorderColor #8B5E3C
+}
+skinparam component {
+  BackgroundColor #FFF7F2
+  BorderColor #B08968
+}
+
+package "frontend/" as Frontend {
+  [pages/\nindex, produto, carrinho,\ncheckout, pedido, status] as Pages
+  [admin/\nlogin, painel, produtos,\npedidos, cupons, agenda,\nconfigurações] as AdminPages
+  [assets/\ncss, js, img] as Assets
+}
+
+package "backend/" as Backend {
+  package "app/controllers/" as Controllers {
+    [Public Controllers] as PublicControllers
+    [Admin Controllers] as AdminControllers
+  }
+  package "app/services/" as Services {
+    [CepService] as CepService
+    [CheckoutService] as CheckoutService
+    [OrderService] as OrderService
+    [InventoryService] as InventoryService
+    [SlotService] as SlotService
+    [CouponService] as CouponService
+  }
+  package "app/repositories/" as Repositories {
+    [Repositories / DAO] as Repos
+  }
+  package "app/models/" as Models {
+    [Domain Models] as ModelsPkg
+  }
+  package "app/middleware/" as Middleware {
+    [Auth / CORS / Errors] as MiddlewarePkg
+  }
+  package "jobs/" as Jobs {
+    [Expiration Job] as ExpirationJob
+  }
+}
+
+database "PostgreSQL\nSupabase" as DB
+cloud "ViaCEP" as ViaCEP
+cloud "WhatsApp" as WhatsApp
+
+Pages --> PublicControllers : HTTP/JSON
+AdminPages --> AdminControllers : HTTP/JSON
+Assets --> Pages
+Assets --> AdminPages
+
+PublicControllers --> Middleware
+AdminControllers --> Middleware
+PublicControllers --> Services
+AdminControllers --> Services
+Services --> Models
+Services --> Repos
+Repos --> DB
+Services --> ViaCEP
+ExpirationJob --> Services
+Pages ..> WhatsApp : link
+AdminPages ..> WhatsApp : contato
+
+note right of Services
+  Regras de negócio: IBGE, slots,
+  estoque, cupom, status pt-BR e PIX.
+end note
+
+@enduml

@@ -1,0 +1,103 @@
+@startuml
+' Sara Cupcakes — Diagrama de casos de uso (visão geral)
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam actorStyle awesome
+skinparam usecase {
+  BackgroundColor #FFF7F2
+  BorderColor #8B5E3C
+  ArrowColor #8B5E3C
+}
+skinparam rectangle {
+  BackgroundColor #FFFDF9
+  BorderColor #D9B99B
+}
+
+actor "Cliente" as Cliente
+actor "Administrador" as Admin
+actor "ViaCEP" as ViaCEP <<externo>>
+actor "Job de expiração" as Job <<sistema>>
+
+rectangle "Sara Cupcakes" {
+  package "Vitrine" {
+    usecase "UC-01\nVisualizar vitrine" as UC01
+    usecase "UC-02\nBuscar e filtrar" as UC02
+    usecase "UC-03\nDetalhar produto" as UC03
+    usecase "UC-04\nGerenciar carrinho" as UC04
+  }
+
+  package "Checkout" {
+    usecase "UC-05\nValidar CEP/IBGE" as UC05
+    usecase "UC-06\nConsultar slots" as UC06
+    usecase "UC-07\nAplicar cupom" as UC07
+    usecase "UC-08\nFinalizar pedido PIX" as UC08
+  }
+
+  package "Pós-venda" {
+    usecase "UC-09\nConsultar status" as UC09
+  }
+
+  package "Administração" {
+    usecase "UC-10\nAutenticar admin" as UC10
+    usecase "UC-11\nGerenciar produtos" as UC11
+    usecase "UC-12\nAjustar estoque" as UC12
+    usecase "UC-13\nGerenciar pedidos" as UC13
+    usecase "UC-14\nGerenciar cupons" as UC14
+    usecase "UC-15\nGerenciar agenda" as UC15
+    usecase "UC-16\nConfigurar loja" as UC16
+    usecase "UC-17\nConfigurar horários" as UC17
+    usecase "UC-18\nVisualizar dashboard" as UC18
+    usecase "UC-21\nConfirmar PIX" as UC21
+    usecase "UC-22\nCancelar pedido" as UC22
+  }
+
+  package "Sistema" {
+    usecase "UC-19\nExpirar pedidos" as UC19
+    usecase "UC-20\nGerar slots" as UC20
+  }
+}
+
+Cliente --> UC01
+Cliente --> UC02
+Cliente --> UC03
+Cliente --> UC04
+Cliente --> UC05
+Cliente --> UC06
+Cliente --> UC07
+Cliente --> UC08
+Cliente --> UC09
+
+Admin --> UC10
+Admin --> UC11
+Admin --> UC12
+Admin --> UC13
+Admin --> UC14
+Admin --> UC15
+Admin --> UC16
+Admin --> UC17
+Admin --> UC18
+
+ViaCEP -- UC05
+Job -- UC19
+
+UC08 ..> UC05 : <<include>>
+UC08 ..> UC06 : <<include>>
+UC08 ..> UC07 : <<include>>
+UC13 ..> UC21 : <<include>>
+UC13 ..> UC22 : <<include>>
+UC17 ..> UC20 : <<include>>
+UC19 ..> UC22 : <<include>>
+
+note right of UC05
+  O backend consulta o ViaCEP e compara
+  o IBGE retornado com store_settings.
+  O IBGE do front-end não é confiável.
+end note
+
+note bottom of UC08
+  Preview e criação do pedido revalidam
+  CEP, estoque, cupom e slot.
+end note
+
+@enduml

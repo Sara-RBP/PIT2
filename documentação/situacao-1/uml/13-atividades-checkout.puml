@@ -1,0 +1,64 @@
+@startuml
+' Sara Cupcakes — Atividades: checkout
+skinparam shadowing false
+skinparam activity {
+  BackgroundColor #FFFDF9
+  BorderColor #8B5E3C
+  DiamondBackgroundColor #F3E3D3
+  DiamondBorderColor #8B5E3C
+  ArrowColor #8B5E3C
+}
+
+start
+:Cliente revisa o carrinho;
+:Informa o CEP;
+if (CEP tem 8 dígitos?) then (não)
+  :Exibe CEP_INVALIDO;
+  :Permite corrigir o CEP;
+  stop
+else (sim)
+  :Backend consulta o ViaCEP;
+  if (ViaCEP respondeu?) then (não)
+    :Exibe SERVICO_CEP_INDISPONIVEL;
+    :Permite tentar novamente;
+    stop
+  else (sim)
+    :Obtém ibge, localidade e uf;
+    if (ibge == 4101804?) then (não)
+      :Exibe ENDERECO_NAO_ATENDIDO;
+      :Permite corrigir o CEP;
+      stop
+    else (sim)
+      :Preenche cidade/UF e exibe taxa e prazo;
+      :Cliente escolhe um slot;
+      if (Slot disponível?) then (não)
+        :Exibe SLOT_INDISPONIVEL;
+        :Permite escolher outro slot;
+        stop
+      else (sim)
+        :Cliente informa cupom (opcional);
+        if (Cupom válido?) then (não)
+          :Exibe CUPOM_INVALIDO / CUPOM_ESGOTADO;
+          :Permite remover ou trocar o cupom;
+          stop
+        else (sim)
+          :Backend executa o preview;
+          if (Estoque disponível?) then (não)
+            :Exibe PRODUTO_INDISPONIVEL / ESTOQUE_INSUFICIENTE;
+            :Permite ajustar o carrinho;
+            stop
+          else (sim)
+            :Cliente confirma o pedido;
+            :Backend reserva estoque, slot e cupom em transação;
+            :Cria pedido com status aguardando_pagamento;
+            :Exibe número do pedido, PIX e WhatsApp;
+            :Cliente envia o comprovante;
+            stop
+          endif
+        endif
+      endif
+    endif
+  endif
+endif
+
+@enduml

@@ -1,0 +1,66 @@
+@startuml
+' Sara Cupcakes — Diagrama de componentes
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam component {
+  BackgroundColor #FFFDF9
+  BorderColor #8B5E3C
+  ArrowColor #8B5E3C
+}
+skinparam database {
+  BackgroundColor #F3E3D3
+  BorderColor #8B5E3C
+}
+skinparam cloud {
+  BackgroundColor #FFF7F2
+  BorderColor #B08968
+}
+
+package "Front-end — Vercel" {
+  [Páginas públicas\nindex, produto, carrinho,\ncheckout, pedido, status] as PublicPages
+  [Painel administrativo\nlogin, painel, produtos,\npedidos, cupons, agenda,\nconfigurações] as AdminPages
+  [CSS e JavaScript puros] as Assets
+}
+
+package "Back-end — Railway" {
+  [API Flask\nControllers REST] as API
+  [Serviços de domínio\nCEP, checkout, pedido,\nestoque, cupom, slot] as Services
+  [Repositórios / DAO\nSQL parametrizado] as Repositories
+  [Autenticação e autorização\nsessão, bcrypt] as Auth
+  [Job de expiração\nagendador] as ExpirationJob
+}
+
+database "PostgreSQL 17\nSupabase" as Database
+cloud "ViaCEP\nconsulta de CEP" as ViaCEP
+cloud "WhatsApp\ncomprovante PIX" as WhatsApp
+
+PublicPages --> API : HTTPS / JSON
+AdminPages --> API : HTTPS / JSON
+Assets --> PublicPages
+Assets --> AdminPages
+
+API --> Auth
+API --> Services
+Services --> Repositories
+Repositories --> Database : TLS
+Services --> ViaCEP : HTTPS
+ExpirationJob --> Services
+ExpirationJob --> Repositories
+
+PublicPages ..> WhatsApp : link wa.me
+AdminPages ..> WhatsApp : contato manual
+
+note right of Services
+  O backend revalida CEP/IBGE,
+  estoque, cupom e slot no preview
+  e na criação do pedido.
+end note
+
+note bottom of Database
+  12 tabelas, RLS habilitado.
+  Acesso exclusivo pelo backend
+  com a chave de serviço.
+end note
+
+@enduml

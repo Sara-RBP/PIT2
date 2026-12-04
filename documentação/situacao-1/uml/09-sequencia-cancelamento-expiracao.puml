@@ -1,0 +1,74 @@
+@startuml
+' Sara Cupcakes — Sequência: cancelamento e expiração
+autonumber
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+
+actor "Administrador" as Admin
+participant "Job de expiração" as Job
+participant "OrderService" as Service
+participant "InventoryService" as Inventory
+participant "SlotService" as Slots
+participant "CouponService" as Coupons
+database "PostgreSQL" as DB
+
+alt Job identifica pedido vencido
+  Job -> Service : expire(order_id)
+else Admin solicita cancelamento
+  Admin -> Service : cancel(order_id, 'cancelado_pelo_admin', admin_id)
+end
+
+Service -> DB : BEGIN
+Service -> DB : SELECT * FROM orders WHERE id = :id FOR UPDATE
+DB --> Service : pedido
+
+alt status não permite cancelamento
+  Service -> DB : ROLLBACK
+  Service --> Admin : TRANSICAO_INVALIDA
+else pode cancelar
+  alt pedido pago ou aprovado
+    Service -> DB : UPDATE orders\nSET status='cancelado',\ncancel_reason=:reason,\ncanceled_at=now(),\npayment_status='reembolsado'\nWHERE id = :id
+  else pedido aguardando pagamento
+    Service -> DB : UPDATE orders\nSET status='cancelado',\ncancel_reason=:reason,\ncanceled_at=now(),\npayment_status='cancelado'\nWHERE id = :id
+  end
+  DB --> Service : 1 linha
+
+  Service -> Inventory : releaseReservation(order)
+  Inventory -> DB : UPDATE products\nSET reserved_quantity = reserved_quantity - qty\nWHERE id = :product_id
+  DB --> Inventory : 1 linha por item
+  Inventory -> DB : INSERT INTO inventory_movements (liberacao_reserva)
+  DB --> Inventory : ok
+
+  Service -> Slots : release(order_id)
+  Slots -> DB : UPDATE delivery_slots\nSET order_id = NULL\nWHERE order_id = :order_id
+  DB --> Slots : 1 linha
+
+  Service -> Coupons : releaseUse(coupon_id)
+  Coupons -> DB : UPDATE coupons\nSET used_count = used_count - 1\nWHERE id = :coupon_id AND used_count > 0
+  DB --> Coupons : 1 linha
+
+  Service -> DB : INSERT INTO order_status_history\n(from_status=:status_anterior, to_status='cancelado',\nchanged_by_type=:ator, note=:motivo)
+  Service -> DB : COMMIT
+
+  alt expiração
+    Service --> Job : pedido expirado e reservas liberadas
+  else cancelamento pelo admin
+    Service --> Admin : pedido cancelado
+  end
+end
+
+note over Service
+  O cancelamento libera estoque reservado,
+  slot e uso do cupom na mesma transação.
+  Pedido entregue ou já saiu para entrega
+  não pode ser cancelado.
+end note
+
+note over DB
+  orders.cancel_reason = 'expirado' ou
+  'cancelado_pelo_admin'.
+  O histórico registra o ator e a observação.
+end note
+
+@enduml
