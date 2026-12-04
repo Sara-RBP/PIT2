@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Seu carrinho de cupcakes da Sara Cupcakes.">
+  <title>Carrinho — Sara Cupcakes</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">S</span> Sara Cupcakes</a>
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="/">Vitrine</a>
+        <a href="/pedido">Meu pedido</a>
+        <a href="/admin/login">Área da loja</a>
+      </nav>
+      <div class="header-actions">
+        <a class="cart-link" href="/carrinho">Carrinho <span class="badge" data-cart-count aria-label="0 itens no carrinho">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo" class="container">
+    <div class="page-head">
+      <div>
+        <span class="eyebrow">Etapa 1 de 3</span>
+        <h1>Seu carrinho</h1>
+      </div>
+      <a class="link" href="/">Continuar comprando</a>
+    </div>
+
+    <div class="cart-layout" id="cart-layout">
+      <div>
+        <div class="cart-list" id="cart-items" aria-live="polite">
+          <div class="skeleton" style="height:110px"></div>
+          <div class="skeleton" style="height:110px"></div>
+        </div>
+        <div class="empty-state" id="cart-empty" hidden>
+          <h2>Seu carrinho está vazio</h2>
+          <p>Escolha um sabor na vitrine para começar.</p>
+          <a class="btn primary" href="/">Ver sabores</a>
+        </div>
+      </div>
+
+      <aside class="summary" id="cart-summary" aria-label="Resumo do carrinho">
+        <h2>Resumo</h2>
+        <div class="summary-row"><span>Subtotal</span><strong id="summary-subtotal">R$ 0,00</strong></div>
+        <div class="summary-row"><span>Taxa de entrega</span><strong id="summary-fee">R$ 8,00</strong></div>
+        <div class="summary-row muted"><span>Desconto</span><span id="summary-discount">Aplicado no checkout</span></div>
+        <div class="summary-total"><span>Total estimado</span><strong id="summary-total">R$ 0,00</strong></div>
+        <a class="btn primary block" id="go-checkout" href="/checkout">Ir para o checkout</a>
+        <p class="summary-note">O CEP e o horário são validados na próxima etapa.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Sara Cupcakes</strong> — Araucária/PR. Projeto acadêmico PIT 2.</p>
+      <nav aria-label="Links do rodapé">
+        <a href="/">Vitrine</a>
+        <a href="/carrinho">Carrinho</a>
+        <a href="/pedido">Meu pedido</a>
+        <a href="/admin/login">Área da loja</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/js/api.js" defer></script>
+  <script src="/js/carrinho.js" defer></script>
+</body>
+</html>

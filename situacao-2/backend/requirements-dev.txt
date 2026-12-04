@@ -1,0 +1,9 @@
+# Ferramentas de DESENVOLVIMENTO e TESTES — não instalar em produção.
+# Instale localmente com:
+#   pip install -r requirements.txt -r requirements-dev.txt
+pytest==9.2.0
+pgserver>=0.1.4
+
+# Opcionais para gerar imagens e evidências:
+# cairosvg==2.9.1     # scripts/gerar_imagens.py
+# playwright==1.65.2  # scripts/evidencias.py e scripts/video.py

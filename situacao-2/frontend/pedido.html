@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Confirme e acompanhe seu pedido na Sara Cupcakes.">
+  <title>Meu pedido — Sara Cupcakes</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">S</span> Sara Cupcakes</a>
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="/">Vitrine</a>
+        <a href="/pedido" class="active">Meu pedido</a>
+        <a href="/admin/login">Área da loja</a>
+      </nav>
+      <div class="header-actions">
+        <a class="cart-link" href="/carrinho">Carrinho <span class="badge" data-cart-count aria-label="0 itens no carrinho">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo" class="container">
+    <div class="page-head">
+      <div>
+        <span class="eyebrow">Etapa 3 de 3</span>
+        <h1>Meu pedido</h1>
+      </div>
+      <a class="link" href="/">Continuar comprando</a>
+    </div>
+
+    <section class="order-wrap">
+      <div id="confirmation" hidden></div>
+      <div id="status-panel" hidden></div>
+
+      <aside class="order-card" id="lookup-card">
+        <h2>Consultar pedido</h2>
+        <p style="font-size:.88rem;color:var(--gray-500)">Informe o número do pedido e o e-mail usado no checkout.</p>
+        <form class="lookup-form" id="lookup-form" novalidate>
+          <div class="field">
+            <label for="lookup-number">Número do pedido</label>
+            <input id="lookup-number" inputmode="numeric" placeholder="1001" required>
+          </div>
+          <div class="field">
+            <label for="lookup-email">E-mail</label>
+            <input id="lookup-email" type="email" autocomplete="email" required>
+          </div>
+          <div id="lookup-error" class="alert error" role="alert" hidden></div>
+          <button class="btn primary block" type="submit" id="lookup-button">Consultar</button>
+        </form>
+        <div class="alert info" style="margin-top:16px">
+          <strong>Acompanhe pelo WhatsApp</strong>
+          <span>Se preferir, envie o número do pedido para a loja pelo WhatsApp.</span>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Sara Cupcakes</strong> — Araucária/PR. Projeto acadêmico PIT 2.</p>
+      <nav aria-label="Links do rodapé">
+        <a href="/">Vitrine</a>
+        <a href="/carrinho">Carrinho</a>
+        <a href="/pedido">Meu pedido</a>
+        <a href="/admin/login">Área da loja</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/js/api.js" defer></script>
+  <script src="/js/pedido.js" defer></script>
+</body>
+</html>

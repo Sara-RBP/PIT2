@@ -1,0 +1,10 @@
+# Railway — Sara Cupcakes (Situação 2)
+# Fixa o builder Nixpacks (sem Docker) e o health check do serviço.
+# O build e o start são definidos em nixpacks.toml (raiz do repositório).
+
+[build]
+builder = "NIXPACKS"
+
+[deploy]
+healthcheckPath = "/api/v1/health"
+restartPolicyType = "ON_FAILURE"

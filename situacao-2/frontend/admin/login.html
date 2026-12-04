@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Entrar — Painel Sara Cupcakes</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="login-body">
+  <main class="login-card">
+    <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">S</span> Sara Cupcakes</a>
+    <h1>Painel da loja</h1>
+    <p>Acesse para acompanhar pedidos, estoque e configurações.</p>
+
+    <form id="login-form" novalidate>
+      <div id="login-error" class="alert error" role="alert" hidden></div>
+      <div class="field">
+        <label for="email">E-mail</label>
+        <input id="email" type="email" autocomplete="username" required autofocus>
+      </div>
+      <div class="field">
+        <label for="password">Senha</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+      </div>
+      <button class="btn primary" type="submit" id="login-button">Entrar</button>
+    </form>
+
+    <p class="login-foot"><a href="/">← Voltar à loja</a></p>
+  </main>
+
+  <script src="/js/api.js" defer></script>
+  <script src="/js/admin-login.js" defer></script>
+</body>
+</html>

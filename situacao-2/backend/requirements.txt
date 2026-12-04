@@ -1,0 +1,7 @@
+# Back-end — Sara Cupcakes (Situação 2)
+# Dependências de EXECUÇÃO (produção). Instaladas pelo Railway (nixpacks.toml).
+Flask==3.1.3
+psycopg[binary]==3.3.9
+bcrypt>=4.3
+Pillow==10.2.0
+gunicorn>=21.2

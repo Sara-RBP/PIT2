@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Imagem indisponível">
+  <rect width="800" height="600" fill="#f6e7d8"/>
+  <circle cx="400" cy="270" r="90" fill="#ecd5c0"/>
+  <path d="M400 230 L400 310 M360 270 L440 270" stroke="#a97c5a" stroke-width="10" stroke-linecap="round"/>
+  <text x="400" y="420" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="26" fill="#7d6d60">Imagem indisponível</text>
+</svg>

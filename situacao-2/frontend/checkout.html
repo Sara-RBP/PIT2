@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Finalize seu pedido de cupcakes com entrega agendada em Araucária/PR.">
+  <title>Checkout — Sara Cupcakes</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">S</span> Sara Cupcakes</a>
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="/">Vitrine</a>
+        <a href="/pedido">Meu pedido</a>
+        <a href="/admin/login">Área da loja</a>
+      </nav>
+      <div class="header-actions">
+        <a class="cart-link" href="/carrinho">Carrinho <span class="badge" data-cart-count aria-label="0 itens no carrinho">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo" class="container">
+    <div class="page-head">
+      <div>
+        <span class="eyebrow">Etapa 2 de 3</span>
+        <h1>Finalizar pedido</h1>
+      </div>
+      <span class="secure">Pagamento por PIX manual</span>
+    </div>
+
+    <div class="checkout-layout">
+      <form class="checkout-form" id="checkout-form" novalidate>
+        <div id="form-alert" class="alert error" role="alert" hidden></div>
+
+        <fieldset>
+          <legend>1. Seus dados</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="customer-name">Nome completo</label>
+              <input id="customer-name" name="name" autocomplete="name" required maxlength="120">
+              <small class="error" id="error-customer-name" hidden></small>
+            </div>
+            <div class="field">
+              <label for="customer-email">E-mail</label>
+              <input id="customer-email" name="email" type="email" autocomplete="email" required maxlength="160">
+              <small class="error" id="error-customer-email" hidden></small>
+            </div>
+          </div>
+          <div class="field">
+            <label for="customer-phone">WhatsApp com DDD</label>
+            <input id="customer-phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="(41) 99999-9999" required>
+            <small>Usamos o WhatsApp para combinar o pagamento e a entrega.</small>
+            <small class="error" id="error-customer-phone" hidden></small>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Entrega</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="cep">CEP</label>
+              <div style="display:flex;gap:8px">
+                <input id="cep" name="cep" inputmode="numeric" autocomplete="postal-code" placeholder="83702-000" required maxlength="9">
+                <button class="btn ghost small" type="button" id="cep-button">Consultar</button>
+              </div>
+              <small id="cep-status">Entrega somente em Araucária/PR.</small>
+              <small class="error" id="error-cep" hidden></small>
+            </div>
+            <div class="field">
+              <label for="street">Rua</label>
+              <input id="street" name="street" autocomplete="address-line1" required maxlength="160">
+              <small class="error" id="error-street" hidden></small>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="number">Número</label>
+              <input id="number" name="number" autocomplete="address-line2" required maxlength="20">
+              <small class="error" id="error-number" hidden></small>
+            </div>
+            <div class="field">
+              <label for="complement">Complemento <span style="font-weight:400">(opcional)</span></label>
+              <input id="complement" name="complement" autocomplete="address-line3" maxlength="80" placeholder="Apto, bloco...">
+            </div>
+          </div>
+          <div class="field">
+            <label for="neighborhood">Bairro</label>
+            <input id="neighborhood" name="neighborhood" autocomplete="address-level3" required maxlength="80">
+            <small class="error" id="error-neighborhood" hidden></small>
+          </div>
+          <p class="hint" id="delivery-hint">Taxa fixa e prazo serão confirmados após a consulta do CEP.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>3. Horário de entrega</legend>
+          <div class="slot-day-tabs" id="slot-days" role="tablist" aria-label="Dias disponíveis"></div>
+          <div class="slot-grid" id="slot-grid" role="group" aria-label="Horários disponíveis">
+            <div class="skeleton" style="height:52px"></div>
+            <div class="skeleton" style="height:52px"></div>
+            <div class="skeleton" style="height:52px"></div>
+          </div>
+          <p class="hint" id="slot-hint">Horários de 30 minutos. Antecedência mínima de 2 horas.</p>
+          <small class="error" id="error-slot" hidden></small>
+        </fieldset>
+
+        <fieldset>
+          <legend>4. Cupom de desconto</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="coupon">Código do cupom</label>
+              <input id="coupon" name="coupon" maxlength="40" placeholder="BEMVINDO10" autocomplete="off">
+              <small id="coupon-status">O desconto é validado ao revisar o pedido.</small>
+            </div>
+            <div class="field" style="justify-content:flex-end">
+              <button class="btn ghost" type="button" id="coupon-button">Aplicar cupom</button>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>5. Pagamento</legend>
+          <div class="alert info">
+            <strong>PIX manual</strong>
+            <span>Depois de criar o pedido, você recebe a chave PIX e as instruções. O pedido fica reservado por 30 minutos, aguardando a confirmação do pagamento pela loja.</span>
+          </div>
+        </fieldset>
+      </form>
+
+      <aside class="summary" aria-label="Resumo do pedido">
+        <h2>Resumo</h2>
+        <ul class="preview-items" id="checkout-items"></ul>
+        <div class="summary-row"><span>Subtotal</span><strong id="checkout-subtotal">R$ 0,00</strong></div>
+        <div class="summary-row"><span>Taxa de entrega</span><strong id="checkout-fee">R$ 8,00</strong></div>
+        <div class="summary-row muted"><span>Desconto</span><span id="checkout-discount">R$ 0,00</span></div>
+        <div class="summary-total"><span>Total</span><strong id="checkout-total">R$ 0,00</strong></div>
+
+        <div class="preview-box" id="preview-box" hidden>
+          <h3>Pedido revisado</h3>
+          <div id="preview-details"></div>
+        </div>
+
+        <button class="btn primary block" type="button" id="preview-button">Revisar pedido</button>
+        <button class="btn pink block" type="button" id="confirm-button" hidden>Confirmar pedido</button>
+        <p class="summary-note">Nada é reservado antes de confirmar. O estoque, o cupom e o horário são revalidados no servidor.</p>
+        <a class="link" href="/carrinho" style="display:block;text-align:center;margin-top:10px">Voltar ao carrinho</a>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Sara Cupcakes</strong> — Araucária/PR. Projeto acadêmico PIT 2.</p>
+      <nav aria-label="Links do rodapé">
+        <a href="/">Vitrine</a>
+        <a href="/carrinho">Carrinho</a>
+        <a href="/pedido">Meu pedido</a>
+        <a href="/admin/login">Área da loja</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/js/api.js" defer></script>
+  <script src="/js/checkout.js" defer></script>
+</body>
+</html>

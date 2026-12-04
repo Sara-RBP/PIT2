@@ -1,0 +1,11 @@
+{
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "https://pit2-production.up.railway.app/api/$1" },
+    { "source": "/produto/:slug", "destination": "/produto.html" },
+    { "source": "/carrinho", "destination": "/carrinho.html" },
+    { "source": "/checkout", "destination": "/checkout.html" },
+    { "source": "/pedido", "destination": "/pedido.html" },
+    { "source": "/admin/login", "destination": "/admin/login.html" },
+    { "source": "/admin", "destination": "/admin/index.html" }
+  ]
+}

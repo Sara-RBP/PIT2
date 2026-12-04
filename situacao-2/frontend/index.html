@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cupcakes gourmet artesanais com entrega em Araucária/PR. Escolha seus sabores e agende a entrega.">
+  <title>Sara Cupcakes — Cupcakes gourmet em Araucária/PR</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">S</span> Sara Cupcakes</a>
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="/" class="active">Vitrine</a>
+        <a href="/pedido">Meu pedido</a>
+        <a href="/admin/login">Área da loja</a>
+      </nav>
+      <div class="header-actions">
+        <a class="cart-link" href="/carrinho">Carrinho <span class="badge" data-cart-count aria-label="0 itens no carrinho">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero container" aria-labelledby="hero-title">
+      <div>
+        <span class="eyebrow" id="store-city">Araucária — PR</span>
+        <h1 id="hero-title">Cupcakes gourmet<br>feitos para o seu dia.</h1>
+        <p>Escolha seus sabores favoritos e receba em casa. Entrega somente em <strong>Araucária/PR</strong>, com taxa fixa de <strong id="store-fee">R$ 8,00</strong> e prazo estimado de <strong id="store-eta">60 minutos</strong>.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#sabores">Ver sabores</a>
+          <a class="btn ghost" href="/pedido">Consultar pedido</a>
+        </div>
+        <p class="hero-note" id="store-hours">Segunda a sábado, 09:00–18:00. Domingo fechado.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="art-note">Feito no dia</span>
+        <div class="cupcake"><span class="frosting"></span><span class="cup"></span><span class="cherry"></span></div>
+        <div class="art-card"><strong>100% artesanal</strong>Ingredientes selecionados</div>
+      </div>
+    </section>
+
+    <section class="catalog container" id="sabores" aria-labelledby="catalog-title">
+      <div class="section-head">
+        <div>
+          <h2 id="catalog-title">Nossos sabores</h2>
+        </div>
+        <div class="filters" role="search">
+          <label class="sr-only" for="search">Buscar produto por nome</label>
+          <input id="search" type="search" placeholder="Buscar por nome..." autocomplete="off">
+          <label class="sr-only" for="category-filter">Filtrar por categoria</label>
+          <select id="category-filter">
+            <option value="">Todas as categorias</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="catalog-status" class="alert info" role="status">Carregando sabores...</div>
+      <div class="product-grid" id="product-grid" aria-live="polite">
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+      </div>
+      <p id="catalog-empty" class="empty-state" hidden>Nenhum sabor encontrado com esses filtros.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Sara Cupcakes</strong> — Araucária/PR. Projeto acadêmico PIT 2.</p>
+      <nav aria-label="Links do rodapé">
+        <a href="/">Vitrine</a>
+        <a href="/carrinho">Carrinho</a>
+        <a href="/pedido">Meu pedido</a>
+        <a href="/admin/login">Área da loja</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/js/api.js" defer></script>
+  <script src="/js/app.js" defer></script>
+</body>
+</html>

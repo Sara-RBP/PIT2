@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Detalhes do cupcake artesanal da Sara Cupcakes.">
+  <title>Produto — Sara Cupcakes</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">S</span> Sara Cupcakes</a>
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="/" class="active">Vitrine</a>
+        <a href="/pedido">Meu pedido</a>
+        <a href="/admin/login">Área da loja</a>
+      </nav>
+      <div class="header-actions">
+        <a class="cart-link" href="/carrinho">Carrinho <span class="badge" data-cart-count aria-label="0 itens no carrinho">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Você está aqui">
+        <a href="/">Vitrine</a> / <span id="breadcrumb-name">Produto</span>
+      </nav>
+      <section class="product-detail" id="product-detail" aria-live="polite">
+        <div class="skeleton" style="aspect-ratio:4/3;border-radius:24px"></div>
+        <div>
+          <div class="skeleton" style="height:28px;width:40%;margin-bottom:14px"></div>
+          <div class="skeleton" style="height:42px;width:80%;margin-bottom:14px"></div>
+          <div class="skeleton" style="height:22px;width:30%;margin-bottom:20px"></div>
+          <div class="skeleton" style="height:80px;width:100%"></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="catalog container" aria-labelledby="other-title">
+      <div class="section-head">
+        <div>
+          <h2 id="other-title">Outros sabores</h2>
+          <p>Talvez você também goste.</p>
+        </div>
+      </div>
+      <div class="product-grid" id="other-products"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Sara Cupcakes</strong> — Araucária/PR. Projeto acadêmico PIT 2.</p>
+      <nav aria-label="Links do rodapé">
+        <a href="/">Vitrine</a>
+        <a href="/carrinho">Carrinho</a>
+        <a href="/pedido">Meu pedido</a>
+        <a href="/admin/login">Área da loja</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/js/api.js" defer></script>
+  <script src="/js/produto.js" defer></script>
+</body>
+</html>

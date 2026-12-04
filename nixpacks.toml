@@ -1,0 +1,21 @@
+# Nixpacks — Sara Cupcakes (Situação 2)
+# Deploy sem Docker no Railway.
+#
+# Usamos o Python do apt (base Ubuntu do Nixpacks) com virtualenv, em vez do
+# Python do nixpkgs: o snapshot de nixpkgs pinado pelo Nixpacks é antigo e a
+# cadeia python312Packages.pip → requests → cffi quebra ao compilar do fonte
+# no Python 3.12 (módulo `imp` removido). Com apt + venv, tudo vem de wheels
+# prontas do PyPI: build rápido e sem compilação.
+
+[phases.setup]
+aptPackages = ["python3", "python3-pip", "python3-venv"]
+
+[phases.install]
+cmds = [
+  "python3 -m venv /opt/venv",
+  "/opt/venv/bin/pip install --upgrade pip",
+  "/opt/venv/bin/pip install -r situacao-2/backend/requirements.txt",
+]
+
+[start]
+cmd = "/opt/venv/bin/gunicorn wsgi:app --chdir situacao-2/backend --bind 0.0.0.0:${PORT:-8000} --workers 1 --threads 8 --timeout 120"
