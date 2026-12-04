@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protótipo — Sara Cupcakes — Situação 1</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header class="toolbar" aria-label="Navegação do protótipo">
+  <div class="toolbar-brand">
+    <span class="brand-dot">S</span>
+    <span>Protótipo Sara Cupcakes</span>
+  </div>
+  <nav class="toolbar-nav" aria-label="Telas do protótipo">
+    <button type="button" class="tool" data-target="home">Vitrine</button>
+    <button type="button" class="tool" data-target="produto">Produto esgotado</button>
+    <button type="button" class="tool" data-target="carrinho">Carrinho</button>
+    <button type="button" class="tool" data-target="checkout">Checkout</button>
+    <button type="button" class="tool" data-target="pedido">Pedido</button>
+    <button type="button" class="tool" data-target="login">Login admin</button>
+    <button type="button" class="tool" data-target="painel">Painel</button>
+    <button type="button" class="tool" data-target="pedidos-admin">Pedidos admin</button>
+    <button type="button" class="tool" data-target="config">Configurações</button>
+  </nav>
+</header>
+
+<main class="stage">
+
+  <!-- ============================== VITRINE ============================== -->
+  <section class="screen is-active" id="home" aria-label="Vitrine">
+    <div class="browser"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="url">https://saracupcakes.com.br/</span></div>
+    <div class="page">
+      <header class="site-header">
+        <a class="logo" href="#home"><span class="logo-mark">S</span> Sara Cupcakes</a>
+        <nav class="site-nav"><a href="#home" class="active">Vitrine</a><a href="#produto">Produtos</a><a href="#pedido">Meu pedido</a></nav>
+        <a class="cart-link" href="#carrinho">Carrinho <span class="badge">2</span></a>
+      </header>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">Araucária — PR</span>
+          <h1>Cupcakes gourmet<br>feitos para o seu dia.</h1>
+          <p>Entrega somente em Araucária/PR. Taxa fixa de <strong>R$ 8,00</strong> e prazo estimado de <strong>60 minutos</strong>.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#home">Ver sabores</a>
+            <a class="btn ghost" href="#status">Consultar pedido</a>
+          </div>
+          <p class="hero-note">Segunda a sábado, 09:00–18:00. Domingo fechado.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="cupcake"><span class="frosting"></span><span class="cup"></span><span class="cherry"></span></div>
+          <div class="art-card">Feito no dia<br><strong>100% artesanal</strong></div>
+        </div>
+      </section>
+
+      <section class="catalog">
+        <div class="catalog-head">
+          <div>
+            <h2>Nossos sabores</h2>
+            <p>Todos os produtos ativos aparecem aqui, inclusive os esgotados.</p>
+          </div>
+          <div class="filters">
+            <label class="sr-only" for="busca">Buscar produto</label>
+            <input id="busca" type="search" placeholder="Buscar sabor...">
+            <select aria-label="Filtrar por categoria"><option>Todas as categorias</option><option>Tradicional</option><option>Premium</option><option>Vegano</option><option>Sem Glúten</option></select>
+          </div>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-image choco"><span class="mini-cupcake"></span></div>
+            <div class="product-body">
+              <span class="tag">Tradicional</span>
+              <h3>Chocolate Belga</h3>
+              <p>Massa de cacau, recheio de ganache e buttercream.</p>
+              <div class="product-foot"><strong>R$ 10,00</strong><a class="btn small" href="#produto">Ver produto</a></div>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-image strawberry"><span class="mini-cupcake"></span></div>
+            <div class="product-body">
+              <span class="tag">Premium</span>
+              <h3>Morango com Cream Cheese</h3>
+              <p>Massa baunilha, morangos frescos e cream cheese.</p>
+              <div class="product-foot"><strong>R$ 12,50</strong><a class="btn small" href="#produto">Ver produto</a></div>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-image redvelvet"><span class="mini-cupcake"></span></div>
+            <div class="product-body">
+              <span class="tag">Premium</span>
+              <h3>Red Velvet</h3>
+              <p>Massa vermelha, cacau suave e frosting de baunilha.</p>
+              <div class="product-foot"><strong>R$ 12,50</strong><a class="btn small" href="#produto">Ver produto</a></div>
+            </div>
+          </article>
+          <article class="product-card sold-out">
+            <div class="product-image lemon"><span class="mini-cupcake"></span><span class="stamp">Esgotado</span></div>
+            <div class="product-body">
+              <span class="tag">Sem Glúten</span>
+              <h3>Sem Glúten de Limão</h3>
+              <p>Massa de amêndoas, limão siciliano e merengue.</p>
+              <div class="product-foot"><strong>R$ 13,00</strong><button class="btn small" type="button" disabled>Esgotado</button></div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ============================== PRODUTO ============================== -->
+  <section class="screen" id="produto" aria-label="Detalhe do produto esgotado">
+    <div class="browser"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="url">https://saracupcakes.com.br/produto/sem-gluten-de-limao</span></div>
+    <div class="page">
+      <header class="site-header">
+        <a class="logo" href="#home"><span class="logo-mark">S</span> Sara Cupcakes</a>
+        <nav class="site-nav"><a href="#home">Vitrine</a><a href="#produto" class="active">Produtos</a><a href="#pedido">Meu pedido</a></nav>
+        <a class="cart-link" href="#carrinho">Carrinho <span class="badge">2</span></a>
+      </header>
+
+      <div class="breadcrumb"><a href="#home">Vitrine</a> / <span>Sem Glúten de Limão</span></div>
+
+      <section class="product-detail">
+        <div class="detail-image lemon"><span class="big-cupcake"></span><span class="stamp large">Esgotado</span></div>
+        <div class="detail-copy">
+          <span class="tag">Sem Glúten</span>
+          <h1>Sem Glúten de Limão</h1>
+          <p class="price">R$ 13,00 <small>/ unidade</small></p>
+          <p>Massa úmida de amêndoas, creme de limão siciliano e merengue maçaricado. Opção sem glúten para quem quer um doce leve e cítrico.</p>
+          <dl class="detail-list">
+            <div><dt>Ingredientes</dt><dd>Ovos, amêndoas, açúcar, limão, manteiga e merengue.</dd></div>
+            <div><dt>Alérgicos</dt><dd>Contém ovos, leite e castanhas. Não contém glúten.</dd></div>
+            <div><dt>Validade</dt><dd>Consumir em até 2 dias, refrigerado.</dd></div>
+          </dl>
+          <div class="alert warning" role="status">
+            <strong>Este produto está esgotado no momento.</strong>
+            <span>Você pode voltar depois ou escolher outro sabor.</span>
+          </div>
+          <div class="buy-row">
+            <div class="qty" aria-label="Quantidade"><button type="button" disabled>−</button><span>1</span><button type="button" disabled>+</button></div>
+            <button class="btn primary" type="button" disabled aria-disabled="true">Adicionar ao carrinho</button>
+          </div>
+          <a class="link" href="#home">← Ver outros sabores</a>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ============================== CARRINHO ============================== -->
+  <section class="screen" id="carrinho" aria-label="Carrinho">
+    <div class="browser"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="url">https://saracupcakes.com.br/carrinho.html</span></div>
+    <div class="page">
+      <header class="site-header">
+        <a class="logo" href="#home"><span class="logo-mark">S</span> Sara Cupcakes</a>
+        <nav class="site-nav"><a href="#home">Vitrine</a><a href="#produto">Produtos</a><a href="#pedido">Meu pedido</a></nav>
+        <a class="cart-link" href="#carrinho">Carrinho <span class="badge">2</span></a>
+      </header>
+
+      <div class="page-head"><div><span class="eyebrow">Etapa 1 de 3</span><h1>Seu carrinho</h1></div><a class="link" href="#home">Continuar comprando</a></div>
+
+      <div class="cart-layout">
+        <div class="cart-list">
+          <article class="cart-item">
+            <div class="thumb choco"><span class="mini-cupcake"></span></div>
+            <div class="cart-info"><h3>Chocolate Belga</h3><p>R$ 10,00 / unidade</p><span class="stock-ok">Disponível: 15</span><button class="remove" type="button">Remover</button></div>
+            <div class="qty"><button type="button">−</button><span>2</span><button type="button">+</button></div>
+            <strong class="line-total">R$ 20,00</strong>
+          </article>
+          <article class="cart-item">
+            <div class="thumb strawberry"><span class="mini-cupcake"></span></div>
+            <div class="cart-info"><h3>Morango com Cream Cheese</h3><p>R$ 12,50 / unidade</p><span class="stock-ok">Disponível: 8</span><button class="remove" type="button">Remover</button></div>
+            <div class="qty"><button type="button">−</button><span>1</span><button type="button">+</button></div>
+            <strong class="line-total">R$ 12,50</strong>
+          </article>
+          <div class="alert info"><strong>Entrega apenas em Araucária/PR.</strong><span>O CEP será validado na próxima etapa.</span></div>
+        </div>
+
+        <aside class="summary">
+          <h2>Resumo</h2>
+          <div class="summary-row"><span>Subtotal</span><strong>R$ 32,50</strong></div>
+          <div class="summary-row"><span>Taxa de entrega</span><strong>R$ 8,00</strong></div>
+          <div class="summary-row muted"><span>Desconto</span><span>R$ 0,00</span></div>
+          <div class="summary-total"><span>Total</span><strong>R$ 40,50</strong></div>
+          <a class="btn primary block" href="#checkout">Ir para o checkout</a>
+          <p class="summary-note">Você só confirma o pedido na próxima etapa.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== CHECKOUT ============================== -->
+  <section class="screen" id="checkout" aria-label="Checkout">
+    <div class="browser"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="url">https://saracupcakes.com.br/checkout.html</span></div>
+    <div class="page">
+      <header class="site-header">
+        <a class="logo" href="#home"><span class="logo-mark">S</span> Sara Cupcakes</a>
+        <nav class="site-nav"><a href="#home">Vitrine</a><a href="#produto">Produtos</a><a href="#pedido">Meu pedido</a></nav>
+        <a class="cart-link" href="#carrinho">Carrinho <span class="badge">2</span></a>
+      </header>
+
+      <div class="page-head"><div><span class="eyebrow">Etapa 2 de 3</span><h1>Finalizar pedido</h1></div><span class="secure">Pagamento por PIX manual</span></div>
+
+      <div class="checkout-layout">
+        <form class="checkout-form" onsubmit="return false">
+          <fieldset>
+            <legend>1. Seus dados</legend>
+            <div class="field-row">
+              <div class="field"><label for="nome">Nome completo</label><input id="nome" value="Ana Souza"></div>
+              <div class="field"><label for="email">E-mail</label><input id="email" type="email" value="ana@exemplo.com"></div>
+            </div>
+            <div class="field"><label for="whats">WhatsApp</label><input id="whats" value="(41) 99999-0000"></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>2. Entrega</legend>
+            <div class="field-row">
+              <div class="field"><label for="cep">CEP</label><input id="cep" value="83702-000"><small class="ok">✓ CEP válido — Araucária/PR</small></div>
+              <div class="field"><label for="rua">Rua</label><input id="rua" value="Rua das Flores"></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label for="numero">Número</label><input id="numero" value="120"></div>
+              <div class="field"><label for="complemento">Complemento</label><input id="complemento" placeholder="Apto, bloco (opcional)"></div>
+            </div>
+            <div class="field"><label for="bairro">Bairro</label><input id="bairro" value="Centro"></div>
+            <p class="hint">Taxa fixa de R$ 8,00 · Prazo estimado de 60 minutos · IBGE 4101804</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>3. Horário de entrega</legend>
+            <div class="slot-grid" role="list">
+              <div class="slot" disabled>11:30<span>indisponível</span></div>
+              <div class="slot selected">12:00<span>selecionado</span></div>
+              <div class="slot">12:30<span>disponível</span></div>
+              <div class="slot">13:00<span>disponível</span></div>
+              <div class="slot" disabled>13:30<span>ocupado</span></div>
+              <div class="slot">14:00<span>disponível</span></div>
+            </div>
+            <p class="hint">Horários de 30 minutos. Antecedência mínima de 2 horas.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>4. Cupom</legend>
+            <div class="coupon-row"><input aria-label="Cupom" value="BEMVINDO10"><button type="button" class="btn ghost">Aplicar</button></div>
+            <p class="ok small-ok">✓ Cupom aplicado: 10% de desconto.</p>
+          </fieldset>
+        </form>
+
+        <aside class="summary sticky">
+          <h2>Resumo do pedido</h2>
+          <div class="mini-item"><span>2× Chocolate Belga</span><strong>R$ 20,00</strong></div>
+          <div class="mini-item"><span>1× Morango com Cream Cheese</span><strong>R$ 12,50</strong></div>
+          <div class="summary-row"><span>Subtotal</span><strong>R$ 32,50</strong></div>
+          <div class="summary-row"><span>Desconto (10%)</span><strong class="discount">− R$ 3,25</strong></div>
+          <div class="summary-row"><span>Taxa de entrega</span><strong>R$ 8,00</strong></div>
+          <div class="summary-total"><span>Total</span><strong>R$ 37,25</strong></div>
+          <div class="delivery-box"><strong>Entrega</strong><span>12:00 · Araucária/PR</span><span>Rua das Flores, 120 — Centro</span></div>
+          <a class="btn primary block" href="#pedido">Finalizar e gerar PIX</a>
+          <p class="summary-note">Ao finalizar, o estoque e o horário são reservados.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== PEDIDO ============================== -->
+  <section class="screen" id="pedido" aria-label="Pedido criado">
+    <div class="browser"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="url">https://saracupcakes.com.br/pedido.html?numero=SC-2026-0042</span></div>
+    <div class="page">
+      <header class="site-header">
+        <a class="logo" href="#home"><span class="logo-mark">S</span> Sara Cupcakes</a>
+        <nav class="site-nav"><a href="#home">Vitrine</a><a href="#produto">Produtos</a><a href="#pedido" class="active">Meu pedido</a></nav>
+        <a class="cart-link" href="#carrinho">Carrinho <span class="badge">2</span></a>
+      </header>
+
+      <section class="order-hero">
+        <span class="success-mark">✓</span>
+        <div><span class="eyebrow">Pedido SC-2026-0042</span><h1>Pedido criado!</h1><p>Estamos aguardando a confirmação do PIX. O horário das 12:00 está reservado para você.</p></div>
+        <span class="status-pill pending">Aguardando pagamento</span>
+      </section>
+
+      <div class="order-layout">
+        <div class="order-main">
+          <section class="card">
+            <h2>Pague com PIX</h2>
+            <p>Abra o app do seu banco, escolha PIX e use a chave abaixo. Depois, envie o comprovante pelo WhatsApp.</p>
+            <div class="pix-box">
+              <div><span class="pix-label">Chave PIX</span><strong><mark>chave-pix-exemplo@exemplo.com</mark></strong><span class="pix-label">Titular</span><strong><mark>Sara Ribeiro de Lima Mendes Pinto</mark></strong></div>
+              <div class="pix-value"><span>Valor</span><strong>R$ 37,25</strong></div>
+            </div>
+            <div class="alert warning"><strong>O pedido expira às 12:20.</strong><span>Após esse prazo, o horário e o estoque são liberados automaticamente.</span></div>
+            <div class="order-actions"><a class="btn primary" href="#status">Já paguei — enviar comprovante</a><a class="btn ghost" href="#home">Voltar à vitrine</a></div>
+            <p class="summary-note">WhatsApp da loja: <mark>5541999999999</mark></p>
+          </section>
+
+          <section class="card">
+            <h2>Itens do pedido</h2>
+            <div class="mini-item"><span>2× Chocolate Belga</span><strong>R$ 20,00</strong></div>
+            <div class="mini-item"><span>1× Morango com Cream Cheese</span><strong>R$ 12,50</strong></div>
+            <div class="summary-row"><span>Subtotal</span><strong>R$ 32,50</strong></div>
+            <div class="summary-row"><span>Desconto</span><strong class="discount">− R$ 3,25</strong></div>
+            <div class="summary-row"><span>Entrega</span><strong>R$ 8,00</strong></div>
+            <div class="summary-total"><span>Total</span><strong>R$ 37,25</strong></div>
+          </section>
+        </div>
+
+        <aside class="order-side">
+          <section class="card">
+            <h2>Entrega</h2>
+            <p><strong>12:00</strong><br>Rua das Flores, 120 — Centro<br>Araucária/PR · 83702-000</p>
+            <p class="summary-note">Taxa fixa · prazo de 60 minutos</p>
+          </section>
+          <section class="card">
+            <h2>Acompanhe</h2>
+            <ol class="timeline">
+              <li class="done"><strong>Pedido criado</strong><span>28/11/2026 · 10:42</span></li>
+              <li class="current"><strong>Aguardando pagamento</strong><span>Enviamos o PIX para o seu e-mail.</span></li>
+              <li><strong>Pagamento confirmado</strong><span>Após a conferência do comprovante.</span></li>
+              <li><strong>Em preparo</strong><span>Você recebe o aviso no WhatsApp.</span></li>
+            </ol>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== LOGIN ADMIN ============================== -->
+  <section class="screen" id="login" aria-label="Login administrativo">
+    <div class="browser"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="url">https://saracupcakes.com.br/admin/login.html</span></div>
+    <div class="page admin-login-page">
+      <div class="login-card">
+        <div class="login-brand"><span class="logo-mark">S</span><span>Sara Cupcakes<br><small>Painel administrativo</small></span></div>
+        <h1>Entrar</h1>
+        <p>Acesse com o e-mail e a senha do administrador.</p>
+        <form onsubmit="return false">
+          <div class="field"><label for="admin-email">E-mail</label><input id="admin-email" type="email" value="admin@saracupcakes.com.br"></div>
+          <div class="field"><label for="admin-pass">Senha</label><input id="admin-pass" type="password" value="••••••••••"></div>
+          <button class="btn primary block" type="button">Entrar</button>
+        </form>
+        <p class="summary-note">Sessão protegida por cookie HttpOnly e SameSite.</p>
+        <a class="link" href="#home">← Voltar à loja</a>
+      </div>
+      <div class="login-aside">
+        <h2>Operação de hoje</h2>
+        <div class="stat-line"><span>Pedidos aguardando PIX</span><strong>3</strong></div>
+        <div class="stat-line"><span>Pedidos em preparo</span><strong>2</strong></div>
+        <div class="stat-line"><span>Produtos esgotados</span><strong>1</strong></div>
+        <div class="alert warning"><strong>Atenção</strong><span>Configure os dados reais de PIX e WhatsApp antes de publicar.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== PAINEL ============================== -->
+  <section class="screen" id="painel" aria-label="Painel administrativo">
+    <div class="browser"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="url">https://saracupcakes.com.br/admin/painel.html</span></div>
+    <div class="page admin-page">
+      <aside class="sidebar">
+        <div class="side-brand"><span class="logo-mark">S</span><span>Sara Cupcakes</span></div>
+        <nav><a class="active" href="#painel">Visão geral</a><a href="#pedidos-admin">Pedidos <span>5</span></a><a href="#produtos-admin">Produtos</a><a href="#config">Configurações</a></nav>
+        <div class="side-user"><span>AS</span><div><strong>Ana Silva</strong><small>Administradora</small></div></div>
+      </aside>
+      <div class="admin-content">
+        <div class="admin-head"><div><span class="eyebrow">Sábado, 28 de novembro</span><h1>Visão geral</h1></div><a class="btn primary" href="#pedidos-admin">Ver pedidos</a></div>
+        <div class="alert warning"><strong>Configure os dados reais de PIX e WhatsApp antes de publicar.</strong><span>Os valores atuais são placeholders acadêmicos.</span></div>
+        <div class="stat-grid">
+          <article class="stat-card"><span>Pedidos hoje</span><strong>8</strong><small>R$ 412,00 em vendas</small></article>
+          <article class="stat-card"><span>Aguardando PIX</span><strong>3</strong><small>1 expira em 12 min</small></article>
+          <article class="stat-card"><span>Em preparo</span><strong>2</strong><small>Entrega às 12:00 e 12:30</small></article>
+          <article class="stat-card"><span>Esgotados</span><strong>1</strong><small>Sem Glúten de Limão</small></article>
+        </div>
+        <section class="card">
+          <div class="card-head"><h2>Próximas entregas</h2><a class="link" href="#pedidos-admin">Ver todos</a></div>
+          <table class="data-table">
+            <thead><tr><th>Pedido</th><th>Cliente</th><th>Horário</th><th>Total</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td><strong>SC-2026-0042</strong></td><td>Ana Souza</td><td>12:00</td><td>R$ 37,25</td><td><span class="status-pill pending">Aguardando pagamento</span></td></tr>
+              <tr><td><strong>SC-2026-0041</strong></td><td>Bruno Lima</td><td>12:30</td><td>R$ 52,00</td><td><span class="status-pill paid">Pago</span></td></tr>
+              <tr><td><strong>SC-2026-0040</strong></td><td>Carla Dias</td><td>13:00</td><td>R$ 28,50</td><td><span class="status-pill preparing">Em preparo</span></td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== PEDIDOS ADMIN ============================== -->
+  <section class="screen" id="pedidos-admin" aria-label="Pedidos no administrativo">
+    <div class="browser"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="url">https://saracupcakes.com.br/admin/pedidos.html</span></div>
+    <div class="page admin-page">
+      <aside class="sidebar">
+        <div class="side-brand"><span class="logo-mark">S</span><span>Sara Cupcakes</span></div>
+        <nav><a href="#painel">Visão geral</a><a class="active" href="#pedidos-admin">Pedidos <span>5</span></a><a href="#produtos-admin">Produtos</a><a href="#config">Configurações</a></nav>
+        <div class="side-user"><span>AS</span><div><strong>Ana Silva</strong><small>Administradora</small></div></div>
+      </aside>
+      <div class="admin-content">
+        <div class="admin-head"><div><span class="eyebrow">Operação</span><h1>Pedidos</h1></div><button class="btn ghost" type="button">Exportar CSV</button></div>
+        <div class="filter-bar">
+          <input type="search" placeholder="Buscar por número, nome ou e-mail" aria-label="Buscar pedidos">
+          <select aria-label="Filtrar por status"><option>Todos os status</option><option>Aguardando pagamento</option><option>Pago</option><option>Em preparo</option><option>Entregue</option></select>
+          <input type="date" value="2026-11-28" aria-label="Data">
+          <button class="btn primary" type="button">Filtrar</button>
+        </div>
+        <section class="card">
+          <table class="data-table orders-table">
+            <thead><tr><th>Pedido</th><th>Cliente</th><th>Entrega</th><th>Total</th><th>Pagamento</th><th>Status</th><th>Ação</th></tr></thead>
+            <tbody>
+              <tr><td><strong>SC-2026-0042</strong><small>10:42</small></td><td>Ana Souza<small>ana@exemplo.com</small></td><td>28/11 · 12:00</td><td>R$ 37,25</td><td><span class="status-pill pending">Pendente</span></td><td><span class="status-pill pending">Aguardando pagamento</span></td><td><button class="link-action" type="button">Confirmar</button></td></tr>
+              <tr><td><strong>SC-2026-0041</strong><small>10:18</small></td><td>Bruno Lima<small>bruno@exemplo.com</small></td><td>28/11 · 12:30</td><td>R$ 52,00</td><td><span class="status-pill paid">Aprovado</span></td><td><span class="status-pill paid">Pago</span></td><td><button class="link-action" type="button">Avançar</button></td></tr>
+              <tr><td><strong>SC-2026-0040</strong><small>09:55</small></td><td>Carla Dias<small>carla@exemplo.com</small></td><td>28/11 · 13:00</td><td>R$ 28,50</td><td><span class="status-pill paid">Aprovado</span></td><td><span class="status-pill preparing">Em preparo</span></td><td><button class="link-action" type="button">Avançar</button></td></tr>
+              <tr><td><strong>SC-2026-0039</strong><small>09:30</small></td><td>Diego Alves<small>diego@exemplo.com</small></td><td>28/11 · 11:30</td><td>R$ 20,00</td><td><span class="status-pill cancelled">Cancelado</span></td><td><span class="status-pill cancelled">Cancelado</span></td><td><button class="link-action" type="button">Detalhes</button></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <p class="summary-note">Transições inválidas retornam <code>TRANSICAO_INVALIDA</code> e não alteram o pedido.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== CONFIGURAÇÕES ============================== -->
+  <section class="screen" id="config" aria-label="Configurações da loja">
+    <div class="browser"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="url">https://saracupcakes.com.br/admin/configuracoes.html</span></div>
+    <div class="page admin-page">
+      <aside class="sidebar">
+        <div class="side-brand"><span class="logo-mark">S</span><span>Sara Cupcakes</span></div>
+        <nav><a href="#painel">Visão geral</a><a href="#pedidos-admin">Pedidos <span>5</span></a><a href="#produtos-admin">Produtos</a><a class="active" href="#config">Configurações</a></nav>
+        <div class="side-user"><span>AS</span><div><strong>Ana Silva</strong><small>Administradora</small></div></div>
+      </aside>
+      <div class="admin-content">
+        <div class="admin-head"><div><span class="eyebrow">Configuração</span><h1>Loja e entrega</h1></div><button class="btn primary" type="button">Salvar alterações</button></div>
+        <div class="alert warning"><strong>Dados de exemplo.</strong><span>Substitua a chave PIX, o titular e o WhatsApp antes de publicar.</span></div>
+        <div class="settings-grid">
+          <section class="card">
+            <h2>Identificação</h2>
+            <div class="field"><label for="loja-nome">Nome da loja</label><input id="loja-nome" value="Sara Cupcakes"></div>
+            <div class="field-row">
+              <div class="field"><label for="cidade">Cidade</label><input id="cidade" value="Araucária"></div>
+              <div class="field"><label for="uf">UF</label><input id="uf" value="PR" maxlength="2"></div>
+            </div>
+            <div class="field"><label for="ibge">Código IBGE</label><input id="ibge" value="4101804"><small class="hint">Validado contra o retorno do ViaCEP.</small></div>
+          </section>
+          <section class="card">
+            <h2>Entrega</h2>
+            <div class="field-row">
+              <div class="field"><label for="taxa">Taxa fixa (R$)</label><input id="taxa" value="8,00"></div>
+              <div class="field"><label for="prazo">Prazo estimado (min)</label><input id="prazo" value="60"></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label for="min">Pedido mínimo (R$)</label><input id="min" value="0,00"></div>
+              <div class="field"><label for="expira">Expiração do PIX (min)</label><input id="expira" value="30"></div>
+            </div>
+            <p class="hint">Não há cálculo de distância nem zonas de entrega.</p>
+          </section>
+          <section class="card">
+            <h2>Pagamento e contato</h2>
+            <div class="field"><label for="pix">Chave PIX</label><input id="pix" value="chave-pix-exemplo@exemplo.com" class="placeholder-input"></div>
+            <div class="field"><label for="titular">Titular da chave</label><input id="titular" value="Sara Ribeiro de Lima Mendes Pinto" class="placeholder-input"></div>
+            <div class="field"><label for="whats">WhatsApp</label><input id="whats" value="5541999999999" class="placeholder-input"></div>
+            <p class="summary-note">O comprovante é conferido manualmente no painel de pedidos.</p>
+          </section>
+          <section class="card">
+            <h2>Horário de funcionamento</h2>
+            <div class="hours-row"><span>Segunda a sexta</span><strong>09:00 — 18:00</strong></div>
+            <div class="hours-row"><span>Sábado</span><strong>09:00 — 18:00</strong></div>
+            <div class="hours-row"><span>Domingo</span><strong>Fechado</strong></div>
+            <p class="hint">Slots de 30 minutos · antecedência mínima de 2 h · máximo de 30 dias.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="prototype-foot">Protótipo de média fidelidade · Situação 1 · HTML, CSS e JavaScript puros · Use as abas acima para navegar.</footer>
+
+<script>
+  const tools = document.querySelectorAll('.tool');
+  const screens = document.querySelectorAll('.screen');
+  function show(id) {
+    screens.forEach((screen) => screen.classList.toggle('is-active', screen.id === id));
+    tools.forEach((tool) => tool.classList.toggle('is-active', tool.dataset.target === id));
+    if (history.replaceState) history.replaceState(null, '', '#' + id);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  tools.forEach((tool) => tool.addEventListener('click', () => show(tool.dataset.target)));
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      const id = link.getAttribute('href').slice(1);
+      if (document.getElementById(id)) { event.preventDefault(); show(id); }
+    });
+  });
+  if (location.hash) {
+    const id = location.hash.slice(1);
+    if (document.getElementById(id)) show(id);
+  }
+</script>
+</body>
+</html>

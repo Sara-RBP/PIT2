@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="760" viewBox="0 0 1100 760">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b5e3c"/>
+  </marker>
+  <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#4a3223" flood-opacity="0.10"/>
+  </filter>
+</defs>
+<rect width="1100" height="760" fill="#fffaf5"/>
+<text x="40" y="45" font-family="DejaVu Sans" font-size="29" font-weight="700" fill="#4a3223">Mapa conceitual — Sara Cupcakes</text>
+<text x="40" y="70" font-family="DejaVu Sans" font-size="15" fill="#5b4a3d">Conceitos que o cliente e o administrador precisam compreender para operar a loja.</text>
+
+<rect x="390" y="92" width="320" height="78" rx="18" fill="#4a3223" filter="url(#shadow)"/>
+<text x="550" y="123" text-anchor="middle" font-family="DejaVu Sans" font-size="25" font-weight="700" fill="#fffaf5">Sara Cupcakes</text>
+<text x="550" y="146" text-anchor="middle" font-family="DejaVu Sans" font-size="14" fill="#f6e7d8">Cupcakes gourmet · Araucária/PR</text>
+<text x="550" y="164" text-anchor="middle" font-family="DejaVu Sans" font-size="12" fill="#e9cbb5">IBGE 4101804 · taxa fixa · PIX manual</text>
+<path d="M 390 132 C 320 150, 250 165, 200 190" fill="none" stroke="#8b5e3c" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M 710 132 C 780 150, 850 165, 900 190" fill="none" stroke="#8b5e3c" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="30" y="190" width="345" height="520" rx="18" fill="#f6e7d8" stroke="#d9c3ae" stroke-width="1.2"/>
+<text x="202" y="220" text-anchor="middle" font-family="DejaVu Sans" font-size="14" font-weight="700" fill="#6b4a33" letter-spacing="1.2">JORNADA DO CLIENTE</text>
+<rect x="725" y="190" width="345" height="520" rx="18" fill="#f6e7d8" stroke="#d9c3ae" stroke-width="1.2"/>
+<text x="897" y="220" text-anchor="middle" font-family="DejaVu Sans" font-size="14" font-weight="700" fill="#6b4a33" letter-spacing="1.2">JORNADA DO ADMINISTRADOR</text>
+<rect x="48" y="238" width="309" height="66" rx="12" fill="#ffffff" stroke="#d9c3ae" stroke-width="1.4"/>
+<rect x="48" y="238" width="6" height="66" rx="3" fill="#e9a7ae"/>
+<text x="202.5" y="263" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#4a3223">Vitrine</text>
+<text x="202.5" y="282" text-anchor="middle" font-family="DejaVu Sans" font-size="14" fill="#5b4a3d">home · busca · categorias</text>
+<text x="202.5" y="299" text-anchor="middle" font-family="DejaVu Sans" font-size="14" fill="#5b4a3d">produto esgotado visível</text>
+<rect x="48" y="324" width="309" height="62" rx="12" fill="#ffffff" stroke="#d9c3ae" stroke-width="1.4"/>
+<rect x="48" y="324" width="6" height="62" rx="3" fill="#e9a7ae"/>
+<text x="202.5" y="349" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#4a3223">Carrinho</text>
+<text x="202.5" y="368" text-anchor="middle" font-family="DejaVu Sans" font-size="14" fill="#5b4a3d">quantidades · estoque</text>
+<text x="202.5" y="385" text-anchor="middle" font-family="DejaVu Sans" font-size="14" fill="#5b4a3d">subtotal e remoção</text>
+<rect x="48" y="406" width="309" height="82" rx="12" fill="#ffffff" stroke="#d9c3ae" stroke-width="1.4"/>
+<rect x="48" y="406" width="6" height="82" rx="3" fill="#e9a7ae"/>
+<text x="202.5" y="431" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#4a3223">Checkout</text>
+<text x="202.5" y="450" text-anchor="middle" font-family="DejaVu Sans" font-size="14" fill="#5b4a3d">CEP/ViaCEP · slot de 30 min</text>
+<text x="202.5" y="467" text-anchor="middle" font-family="DejaVu Sans" font-size="14" fill="#5b4a3d">cupom · resumo · PIX</text>
+<rect x="48" y="508" width="309" height="66" rx="12" fill="#ffffff" stroke="#d9c3ae" stroke-width="1.4"/>
+<rect x="48" y="508" width="6" height="66" rx="3" fill="#e9a7ae"/>
+<text x="202.5" y="533" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#4a3223">Pós-venda</text>
+<text x="202.5" y="552" text-anchor="middle" font-family="DejaVu Sans" font-size="14" fill="#5b4a3d">pedido · status · WhatsApp</text>
+<text x="202.5" y="569" text-anchor="middle" font-family="DejaVu Sans" font-size="14" fill="#5b4a3d">consulta por número + e-mail</text>
+<rect x="48" y="594" width="309" height="58" rx="12" fill="#ffffff" stroke="#d9c3ae" stroke-width="1.4"/>
+<rect x="48" y="594" width="6" height="58" rx="3" fill="#e9a7ae"/>
+<text x="202.5" y="619" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#4a3223">Privacidade</text>
+<text x="202.5" y="638" text-anchor="middle" font-family="DejaVu Sans" font-size="14" fill="#5b4a3d">dados coletados · LGPD</text>
+<line x1="202" y1="304" x2="202" y2="321" stroke="#8b5e3c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="202" y1="386" x2="202" y2="403" stroke="#8b5e3c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="202" y1="488" x2="202" y2="505" stroke="#8b5e3c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="202" y1="574" x2="202" y2="591" stroke="#8b5e3c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="742" y="238" width="309" height="64" rx="12" fill="#ffffff" stroke="#d9c3ae" stroke-width="1.4"/>
+<rect x="742" y="238" width="6" height="64" rx="3" fill="#3d7a4b"/>
+<text x="896.5" y="263" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#4a3223">Dashboard</text>
+<text x="896.5" y="282" text-anchor="middle" font-family="DejaVu Sans" font-size="14" fill="#5b4a3d">pedidos do dia · pendências</text>
+<text x="896.5" y="299" text-anchor="middle" font-family="DejaVu Sans" font-size="14" fill="#5b4a3d">esgotados · avisos</text>
+<rect x="742" y="316" width="309" height="72" rx="12" fill="#ffffff" stroke="#d9c3ae" stroke-width="1.4"/>
+<rect x="742" y="316" width="6" height="72" rx="3" fill="#3d7a4b"/>
+<text x="896.5" y="341" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#4a3223">Pedidos e PIX</text>
+<text x="896.5" y="360" text-anchor="middle" font-family="DejaVu Sans" font-size="14" fill="#5b4a3d">filtros · confirmar pagamento</text>
+<text x="896.5" y="377" text-anchor="middle" font-family="DejaVu Sans" font-size="14" fill="#5b4a3d">avançar status · cancelar</text>
+<rect x="742" y="408" width="309" height="64" rx="12" fill="#ffffff" stroke="#d9c3ae" stroke-width="1.4"/>
+<rect x="742" y="408" width="6" height="64" rx="3" fill="#3d7a4b"/>
+<text x="896.5" y="433" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#4a3223">Catálogo e estoque</text>
+<text x="896.5" y="452" text-anchor="middle" font-family="DejaVu Sans" font-size="14" fill="#5b4a3d">produtos · categorias</text>
+<text x="896.5" y="469" text-anchor="middle" font-family="DejaVu Sans" font-size="14" fill="#5b4a3d">reposição · ajuste</text>
+<rect x="742" y="492" width="309" height="66" rx="12" fill="#ffffff" stroke="#d9c3ae" stroke-width="1.4"/>
+<rect x="742" y="492" width="6" height="66" rx="3" fill="#3d7a4b"/>
+<text x="896.5" y="517" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#4a3223">Cupons e agenda</text>
+<text x="896.5" y="536" text-anchor="middle" font-family="DejaVu Sans" font-size="14" fill="#5b4a3d">vigência · limite de usos</text>
+<text x="896.5" y="553" text-anchor="middle" font-family="DejaVu Sans" font-size="14" fill="#5b4a3d">slots · bloqueios</text>
+<rect x="742" y="570" width="309" height="72" rx="12" fill="#ffffff" stroke="#d9c3ae" stroke-width="1.4"/>
+<rect x="742" y="570" width="6" height="72" rx="3" fill="#3d7a4b"/>
+<text x="896.5" y="595" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#4a3223">Configurações</text>
+<text x="896.5" y="614" text-anchor="middle" font-family="DejaVu Sans" font-size="14" fill="#5b4a3d">cidade · IBGE · taxa · prazo</text>
+<text x="896.5" y="631" text-anchor="middle" font-family="DejaVu Sans" font-size="14" fill="#5b4a3d">PIX · WhatsApp · horários</text>
+<line x1="897" y1="296" x2="897" y2="313" stroke="#8b5e3c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="897" y1="388" x2="897" y2="405" stroke="#8b5e3c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="897" y1="472" x2="897" y2="489" stroke="#8b5e3c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="897" y1="550" x2="897" y2="567" stroke="#8b5e3c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="400" y="238" width="300" height="414" rx="16" fill="#ffffff" stroke="#d9c3ae" stroke-width="1.3" stroke-dasharray="6 4"/>
+<text x="550" y="266" text-anchor="middle" font-family="DejaVu Sans" font-size="15" font-weight="700" fill="#4a3223" letter-spacing="0.8">REGRAS TRANSVERSAIS</text>
+<circle cx="420" cy="290" r="3" fill="#e9a7ae"/>
+<text x="432" y="294" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#4a3223">Araucária/PR</text>
+<text x="432" y="309" font-family="DejaVu Sans" font-size="11.5" fill="#5b4a3d">IBGE 4101804 validado pelo ViaCEP.</text>
+<circle cx="420" cy="338" r="3" fill="#e9a7ae"/>
+<text x="432" y="342" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#4a3223">Taxa fixa</text>
+<text x="432" y="357" font-family="DejaVu Sans" font-size="11.5" fill="#5b4a3d">Taxa e prazo configurados no admin.</text>
+<circle cx="420" cy="386" r="3" fill="#e9a7ae"/>
+<text x="432" y="390" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#4a3223">Snapshot</text>
+<text x="432" y="405" font-family="DejaVu Sans" font-size="11.5" fill="#5b4a3d">Entrega, preço e cupom copiados no pedido.</text>
+<circle cx="420" cy="434" r="3" fill="#e9a7ae"/>
+<text x="432" y="438" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#4a3223">Português</text>
+<text x="432" y="453" font-family="DejaVu Sans" font-size="11.5" fill="#5b4a3d">Status e mensagens em pt-BR.</text>
+<circle cx="420" cy="482" r="3" fill="#e9a7ae"/>
+<text x="432" y="486" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#4a3223">Estoque</text>
+<text x="432" y="501" font-family="DejaVu Sans" font-size="11.5" fill="#5b4a3d">Disponível = estoque − reserva.</text>
+<circle cx="420" cy="530" r="3" fill="#e9a7ae"/>
+<text x="432" y="534" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#4a3223">12 tabelas</text>
+<text x="432" y="549" font-family="DejaVu Sans" font-size="11.5" fill="#5b4a3d">Modelo físico e dicionário de dados.</text>
+<circle cx="420" cy="578" r="3" fill="#e9a7ae"/>
+<text x="432" y="582" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#4a3223">Acessibilidade</text>
+<text x="432" y="597" font-family="DejaVu Sans" font-size="11.5" fill="#5b4a3d">Teclado, foco, contraste e labels.</text>
+<line x1="40" y1="738" x2="82" y2="738" stroke="#8b5e3c" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="92" y="743" font-family="DejaVu Sans" font-size="12" fill="#5b4a3d">Fluxo principal</text>
+<line x1="220" y1="738" x2="262" y2="738" stroke="#8b5e3c" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="272" y="743" font-family="DejaVu Sans" font-size="12" fill="#5b4a3d">Regras que valem para as duas jornadas</text>
+<text x="1060" y="743" text-anchor="end" font-family="DejaVu Sans" font-size="11" fill="#5b4a3d">Situação 1 · 2026</text>
+</svg>
