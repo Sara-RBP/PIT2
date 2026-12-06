@@ -10,7 +10,7 @@
 ## 1. Escopo da avaliação
 
 A implementação da Situação 2 foi submetida a cinco colegas seguindo o
-roteiro de teste do kit da Situação 3. Cada participante
+roteiro de teste definido para a Situação 3. Cada participante
 percorreu as jornadas de cliente (vitrine, produto esgotado, carrinho,
 checkout com CEP/slot/cupom, pedido e consulta) e de administrador (login,
 pagamento, status, estoque, horários e configurações), e preencheu o
@@ -57,5 +57,5 @@ das correções listadas no registro de correções.
 
 ---
 
-*Anexos: formulários respondidos, consolidação, registro de correções e
-vídeo de validação (até 5 minutos).*
+*Anexos (documentos externos ao repositório): formulários respondidos,
+consolidação, registro de correções e vídeo de validação (até 5 minutos).*

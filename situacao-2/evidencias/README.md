@@ -18,9 +18,8 @@ pytest -v --no-header --junitxml=evidencias/S2-TESTE-01-testes.xml
 
 ## Capturas de tela
 
-As 19 capturas da validação visual foram produzidas contra o back-end local com
-PostgreSQL semeado, ViaCEP real e o front-end puro, e estão incorporadas ao
-relatório final do PIT 2. Os fluxos registrados são:
+As capturas da validação visual foram produzidas contra o back-end local com
+PostgreSQL semeado, ViaCEP real e o front-end puro. Os fluxos registrados são:
 
 1. Vitrine com o catálogo completo;
 2. Detalhe do produto;

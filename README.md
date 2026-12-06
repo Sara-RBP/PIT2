@@ -15,7 +15,7 @@ Loja de cupcakes gourmet com entrega em Araucária/PR, pagamento via PIX manual 
 
 | Item | Onde encontrar |
 |---|---|
-| UML completo | [`documentação/situacao-1/uml/`](documentação/situacao-1/uml/) (19 diagramas) + [`modelo-DER`](documentação/situacao-1/banco/modelo-DER.png) e [`modelo-logico`](documentação/situacao-1/banco/modelo-logico.png) |
+| UML completo | [`documentação/situacao-1/uml/`](documentação/situacao-1/uml/) (19 diagramas) + [`UML completo em PDF`](documentação/situacao-1/UML-Completo.pdf) (21 diagramas) + [`modelo-DER`](documentação/situacao-1/banco/modelo-DER.png) e [`modelo-logico`](documentação/situacao-1/banco/modelo-logico.png) |
 | Requisitos e escopo revisados | [`documentação/situacao-1/Escopo revisado.pdf`](documentação/situacao-1/Escopo%20revisado.pdf) (e `.docx`/`.md`) |
 | SQL com 12 tabelas | [`documentação/situacao-1/banco/schema.sql`](documentação/situacao-1/banco/schema.sql) |
 | Seed do catálogo demonstrativo | [`documentação/situacao-1/banco/seed.sql`](documentação/situacao-1/banco/seed.sql) |
@@ -68,7 +68,7 @@ Loja de cupcakes gourmet com entrega em Araucária/PR, pagamento via PIX manual 
 | Banco de dados | PostgreSQL 17 no Supabase |
 | Deploy | Front-end na Vercel; back-end no Railway |
 | Pagamento | PIX manual, com confirmação pelo admin e comprovante via WhatsApp |
-| Testes | pytest, Playwright, axe e Lighthouse |
+| Testes | pytest (back-end); Playwright opcional para capturas de tela |
 
 ## Dados que ainda devem ser configurados
 
@@ -85,4 +85,4 @@ O código da Situação 2 fica em `situacao-2/` (backend, frontend, testes e man
 
 ## Licença e uso
 
-Projeto acadêmico. As imagens do catálogo serão geradas por IA para fins demonstrativos.
+Projeto acadêmico. As imagens do catálogo foram geradas por IA para fins demonstrativos.
