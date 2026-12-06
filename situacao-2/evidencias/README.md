@@ -7,7 +7,7 @@ Registro das comprovações de execução da Situação 2.
 | Arquivo | Conteúdo |
 |---|---|
 | [`S2-TESTE-01-testes.xml`](S2-TESTE-01-testes.xml) | Relatório JUnit da suíte completa. |
-| [`../../evidencias/S2-TESTE-01-testes.log`](../../evidencias/S2-TESTE-01-testes.log) | Log da execução: **55 testes aprovados**. |
+| [`../../documentação/evidencias/S2-TESTE-01-testes.log`](../../documentação/evidencias/S2-TESTE-01-testes.log) | Log da execução: **55 testes aprovados**. |
 
 Para reproduzir:
 

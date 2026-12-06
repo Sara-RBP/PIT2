@@ -47,7 +47,7 @@ pgdata/
 
 # Logs
 *.log
-!evidencias/S2-TESTE-01-testes.log
+!documentação/evidencias/S2-TESTE-01-testes.log
 
 # Arquivos compactados de trabalho
 *.zip

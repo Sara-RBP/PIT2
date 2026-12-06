@@ -10,7 +10,7 @@
 ## 1. Escopo da avaliação
 
 A implementação da Situação 2 foi submetida a cinco colegas seguindo o
-[roteiro de teste](roteiros/roteiro-de-teste.md). Cada participante
+roteiro de teste do kit da Situação 3. Cada participante
 percorreu as jornadas de cliente (vitrine, produto esgotado, carrinho,
 checkout com CEP/slot/cupom, pedido e consulta) e de administrador (login,
 pagamento, status, estoque, horários e configurações), e preencheu o
@@ -46,7 +46,7 @@ sugestões.
 
 | Verificação | Resultado |
 |---|---|
-| Suíte pytest (back-end) | 45/45 aprovados |
+| Suíte pytest (back-end) | 55/55 aprovados |
 | Jornada completa em navegador (Playwright) | aprovada |
 | Reavaliação pontual com o(s) colega(s) afetado(s) | |
 
