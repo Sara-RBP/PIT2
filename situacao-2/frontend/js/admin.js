@@ -587,7 +587,7 @@
         resetPreview();
         return;
       }
-      if (!file.type || file.type.indexOf("image/") !== 0) {
+      if (["image/webp", "image/png", "image/jpeg"].indexOf(file.type) === -1) {
         showError("Selecione um arquivo de imagem (WebP, PNG ou JPG).");
         imageInput.value = "";
         resetPreview();
