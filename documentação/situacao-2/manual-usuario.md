@@ -25,7 +25,9 @@ Regras principais:
 
 ### 2.1 Vitrine
 
-A tela inicial (`/`) mostra a marca, o resumo das regras de entrega e o catálogo completo. É possível **buscar** por nome e **filtrar** por categoria.
+A tela inicial (`/`) mostra a marca, o resumo das regras de entrega e o catálogo completo. É possível **buscar** por nome, **filtrar** por categoria e marcar **"Só disponíveis"** para ocultar os esgotados.
+
+Um selo indica se a loja está **aberta agora** (com o horário de fechamento) ou **fechada** (com o próximo dia e horário de abertura).
 
 Produtos esgotados aparecem com o selo **"Esgotado"**, imagem esmaecida e botão desabilitado. Produtos com poucas unidades mostram o aviso em amarelo.
 
@@ -60,6 +62,7 @@ Na tela de confirmação (`/pedido?numero=…`) aparecem:
 - O número do pedido (ex.: `#1001`);
 - A **chave PIX** com botão para copiar;
 - O link para enviar o **comprovante no WhatsApp** da loja;
+- O botão **Imprimir**, que gera uma versão limpa do comprovante (sem menus e botões);
 - O prazo de expiração (30 minutos por padrão).
 
 Para consultar depois, use **"Meu pedido"** (`/pedido`), informe o número do pedido e o e-mail usado na compra. A tela mostra o status, os itens e o histórico.
@@ -94,13 +97,16 @@ Mostra os indicadores do dia: pedidos criados, aguardando pagamento, em andament
 
 - **Filtrar** por status, texto (nome, e-mail ou número) e período.
 - **Ver** abre o detalhe completo: cliente, endereço, itens, valores, histórico e movimentações de estoque.
+- **Imprimir** (no detalhe do pedido) gera uma versão limpa para separar a produção e conferir a entrega.
 - **Confirmar pagamento** (pedidos "aguardando pagamento"): baixa o estoque, libera a reserva e muda o pedido para "pago".
 - **Cancelar**: libera estoque, cupom e horário; pedidos pagos são marcados como reembolsados.
 - **Avançar status** na sequência: `pago → em_preparo → pronto_para_entrega → saiu_para_entrega → entregue`.
 
 ### 3.4 Produtos
 
-- **Novo produto**: nome, descrição, ingredientes, preço em centavos, estoque inicial, imagem e categorias.
+A lista pode ser **filtrada por nome** e **ordenada** por nome, preço ou estoque, sem recarregar a página.
+
+- **Novo produto**: nome, descrição, ingredientes, preço em centavos, estoque inicial, imagem e categorias. A imagem escolhida é **pré-visualizada** antes do envio.
 - **Editar**: altera os dados e a imagem (WebP/PNG/JPG até 4 MB). A imagem é convertida para WebP e enviada ao armazenamento configurado: disco local em desenvolvimento ou **Supabase Storage** (bucket `produtos`) na arquitetura hospedada.
 - **Estoque**: registra **reposição** ou **ajuste** (entrada/saída) com observação. Todo movimento fica registrado no histórico.
 - **Desativar**: o produto deixa de aparecer na vitrine (exclusão lógica).

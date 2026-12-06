@@ -52,9 +52,10 @@
           '<strong>Pague com PIX</strong>' +
           '<p style="margin:6px 0 0">Chave PIX (' + S.escapeHtml(order.pix.holder) + '):</p>' +
           '<code id="pix-key">' + S.escapeHtml(order.pix.key) + '</code>' +
-          '<div class="pix-actions">' +
+          '<div class="pix-actions no-print">' +
             '<button class="btn small ghost" type="button" id="copy-pix">Copiar chave PIX</button>' +
             '<a class="btn small primary" target="_blank" rel="noopener" href="' + whatsappLink(order.pix.whatsapp, order.order_number) + '">Enviar comprovante no WhatsApp</a>' +
+            '<button class="btn small ghost" type="button" data-print-order>Imprimir</button>' +
           '</div>' +
           '<p class="hint" style="margin-top:10px">' + S.escapeHtml(order.pix.instructions) + '</p>' +
         '</div>' +
@@ -100,7 +101,10 @@
         }).join("") + '</ul>' +
         '<h3 style="margin-top:20px">Histórico</h3>' +
         timeline(order.history) +
-        '<button class="btn ghost small" type="button" id="new-lookup" style="margin-top:16px">Consultar outro pedido</button>' +
+        '<div class="order-actions no-print">' +
+          '<button class="btn ghost small" type="button" data-print-order>Imprimir comprovante</button>' +
+          '<button class="btn ghost small" type="button" id="new-lookup">Consultar outro pedido</button>' +
+        '</div>' +
       '</div>';
     S.qs("#new-lookup").addEventListener("click", resetLookup);
   }
@@ -147,6 +151,10 @@
       return;
     }
     lookup(Number(number), email);
+  });
+
+  document.addEventListener("click", function (event) {
+    if (event.target.closest("[data-print-order]")) window.print();
   });
 
   if (lastOrder && (!queryNumber || String(lastOrder.order_number) === String(queryNumber))) {

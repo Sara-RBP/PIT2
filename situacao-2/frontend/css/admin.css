@@ -82,6 +82,12 @@ table.admin-table { width: 100%; border-collapse: collapse; font-size: .82rem; m
   border: 1px solid var(--cream-400); background: var(--white); border-radius: 8px; padding: 8px 10px; font-size: .82rem; color: var(--brown-900);
 }
 .admin-filters input:focus, .admin-filters select:focus { outline: none; border-color: var(--brown-400); box-shadow: 0 0 0 3px rgba(169, 124, 90, .12); }
+.admin-filters label.check { flex-direction: row; align-items: center; gap: 6px; }
+.admin-filters input[type="checkbox"] { width: auto; padding: 0; margin: 0; accent-color: var(--brown-700); }
+
+.image-preview { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.image-preview img { width: 96px; height: 72px; object-fit: cover; border-radius: 8px; border: 1px solid var(--cream-400); background: var(--cream-200); }
+.image-preview small { color: var(--gray-500); font-size: .76rem; }
 
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .form-grid .field { margin: 0; }
@@ -160,4 +166,18 @@ table.admin-table { width: 100%; border-collapse: collapse; font-size: .82rem; m
   .admin-section-head { flex-direction: column; align-items: stretch; }
   .admin-actions { justify-content: stretch; }
   .admin-actions .btn { flex: 1; }
+}
+
+/* -------------------------------- Print --------------------------------- */
+@media print {
+  body.modal-open { background: #fff !important; }
+  body.modal-open .admin-shell { display: none !important; }
+  body.modal-open .modal { position: static; inset: auto; padding: 0; background: none; overflow: visible; }
+  body.modal-open .modal-card { width: 100%; max-width: none; background: #fff; border: 0; border-radius: 0; box-shadow: none; }
+  body.modal-open .modal-body { max-height: none; overflow: visible; padding: 0; }
+  body.modal-open .modal-foot,
+  body.modal-open .modal-close { display: none !important; }
+  body.modal-open .modal-head { padding: 0 0 10px; border-bottom: 2px solid #000; }
+  .detail-block { break-inside: avoid; }
+  .history-list li { break-inside: avoid; }
 }

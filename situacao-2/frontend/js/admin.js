@@ -84,13 +84,16 @@
     modalFoot.innerHTML = footHtml || "";
     modalOnClose = onClose || null;
     modal.hidden = false;
+    document.body.classList.add("modal-open");
     S.qs("#modal-close").focus();
   }
 
   function closeModal() {
     modal.hidden = true;
+    S.qsa('#modal-body img[src^="blob:"]').forEach(function (img) { URL.revokeObjectURL(img.src); });
     modalBody.innerHTML = "";
     modalFoot.innerHTML = "";
+    document.body.classList.remove("modal-open");
     if (modalOnClose) { modalOnClose(); modalOnClose = null; }
   }
 
@@ -386,9 +389,12 @@
               "<span>" + S.formatDateTimeBR(item.created_at) + (item.note ? " · " + S.escapeHtml(item.note) : "") + "</span></li>";
           }).join("") + "</ul></div>" +
       "</div>",
-      actions.join("") + '<button class="btn ghost" type="button" data-close>' + "Fechar" + "</button>"
+      actions.join("") + '<button class="btn ghost" type="button" data-print>Imprimir</button>' +
+        '<button class="btn ghost" type="button" data-close>' + "Fechar" + "</button>"
     );
     S.qsa("[data-close]").forEach(function (button) { button.addEventListener("click", closeModal); });
+    const print = S.qs("[data-print]");
+    if (print) print.addEventListener("click", function () { window.print(); });
     const pay = S.qs("[data-pay]");
     if (pay) pay.addEventListener("click", function () {
       api("/admin/orders/" + orderId + "/confirm-payment", { method: "PATCH", body: {} })
@@ -419,23 +425,54 @@
       '<div class="admin-section-head">' +
         "<div><h2>Produtos</h2><p>" + (payload.meta ? payload.meta.total : products.length) + " produto(s) — estoque e reservas em tempo real.</p></div>" +
         '<div class="admin-actions">' +
-          '<label style="display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--gray-700)">' +
-            '<input type="checkbox" id="products-inactive" style="width:auto"> Mostrar inativos</label>' +
           '<button class="btn small primary" type="button" id="product-create">Novo produto</button>' +
         "</div>" +
       "</div>" +
+      '<div class="admin-panel"><div class="admin-filters">' +
+        '<label>Busca<input id="products-search" type="search" placeholder="Nome do produto"></label>' +
+        '<label>Ordenar<select id="products-sort">' +
+          '<option value="">Padrão</option>' +
+          '<option value="name">Nome A–Z</option>' +
+          '<option value="price-asc">Menor preço</option>' +
+          '<option value="price-desc">Maior preço</option>' +
+          '<option value="stock-asc">Menor estoque</option>' +
+        "</select></label>" +
+        '<label class="check"><input type="checkbox" id="products-inactive"> Mostrar inativos</label>' +
+      "</div></div>" +
       '<div class="table-wrap"><table class="admin-table"><thead><tr>' +
         "<th></th><th>Produto</th><th>Preço</th><th>Estoque</th><th>Reservado</th><th>Disponível</th><th>Categorias</th><th>Ações</th>" +
       "</tr></thead><tbody id='products-body'></tbody></table></div>";
     renderProductRows(products, categories);
     S.qs("#product-create").addEventListener("click", function () { productForm(null, categories); });
     S.qs("#products-inactive").addEventListener("change", function () { renderProductRows(products, categories); });
+    S.qs("#products-sort").addEventListener("change", function () { renderProductRows(products, categories); });
+    S.qs("#products-search").addEventListener("input", S.debounce(function () {
+      renderProductRows(products, categories);
+    }, 200));
+  }
+
+  function normalizeText(value) {
+    return String(value || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   }
 
   function renderProductRows(products, categories) {
     const showInactive = S.qs("#products-inactive").checked;
+    const term = normalizeText(S.qs("#products-search").value.trim());
+    const sort = S.qs("#products-sort").value;
     const body = S.qs("#products-body");
-    const visible = products.filter(function (product) { return showInactive || product.is_active; });
+    const visible = products.filter(function (product) {
+      return (showInactive || product.is_active) &&
+        (!term || normalizeText(product.name).indexOf(term) !== -1);
+    });
+    if (sort === "name") {
+      visible.sort(function (a, b) { return a.name.localeCompare(b.name, "pt-BR", { sensitivity: "base" }); });
+    } else if (sort === "price-asc") {
+      visible.sort(function (a, b) { return Number(a.price_cents) - Number(b.price_cents); });
+    } else if (sort === "price-desc") {
+      visible.sort(function (a, b) { return Number(b.price_cents) - Number(a.price_cents); });
+    } else if (sort === "stock-asc") {
+      visible.sort(function (a, b) { return Number(a.available_quantity) - Number(b.available_quantity); });
+    }
     body.innerHTML = visible.length
       ? visible.map(function (product) {
           return "<tr>" +
@@ -453,7 +490,7 @@
             "</div></td>" +
           "</tr>";
         }).join("")
-      : emptyRow(8);
+      : emptyRow(8, "Nenhum produto encontrado.");
 
     S.qsa("#products-body [data-edit]").forEach(function (button) {
       button.addEventListener("click", function () {
@@ -488,6 +525,7 @@
     const checkboxes = categories.map(function (cat) {
       return '<label><input type="checkbox" name="category_ids" value="' + cat.id + '"' + (checked.includes(cat.id) ? " checked" : "") + ">" + S.escapeHtml(cat.name) + "</label>";
     }).join("");
+    const currentImage = product && product.image_url ? S.imageUrl(product) : "";
     const fields =
       field("Nome", "name", product ? product.name : "", { required: true, maxlength: 120 }) +
       '<div class="field"><label for="f-description">Descrição</label><textarea id="f-description" name="description" required>' + S.escapeHtml(product ? product.description : "") + "</textarea></div>" +
@@ -498,7 +536,10 @@
       "</div>" +
       '<div class="field"><label>Imagem (WebP/PNG/JPG, até 4 MB)</label>' +
         '<input id="f-image" name="image" type="file" accept="image/*">' +
-        (product && product.image_url ? "<small>Imagem atual: " + S.escapeHtml(product.image_url) + "</small>" : "") +
+        '<div class="image-preview" id="image-preview"' + (currentImage ? "" : " hidden") + ">" +
+          '<img id="image-preview-img"' + (currentImage ? ' src="' + S.escapeHtml(currentImage) + '"' : "") + ' alt="Pré-visualização da imagem">' +
+          '<small id="image-preview-meta">' + (currentImage ? "Imagem atual" : "") + "</small>" +
+        "</div>" +
       "</div>" +
       '<div class="field"><label>Categorias</label><div class="check-list">' + checkboxes + "</div></div>";
 
@@ -522,6 +563,46 @@
           showError(error.message);
           (error.details || []).forEach(function (detail) { showError(detail.message); });
         });
+    });
+
+    const imageInput = S.qs("#f-image");
+    let previewUrl = null;
+    const resetPreview = function () {
+      if (currentImage) {
+        S.qs("#image-preview-img").src = currentImage;
+        S.qs("#image-preview-meta").textContent = "Imagem atual";
+        S.qs("#image-preview").hidden = false;
+      } else {
+        S.qs("#image-preview").hidden = true;
+      }
+    };
+    imageInput.addEventListener("change", function () {
+      const file = imageInput.files[0];
+      const preview = S.qs("#image-preview");
+      if (previewUrl) {
+        URL.revokeObjectURL(previewUrl);
+        previewUrl = null;
+      }
+      if (!file) {
+        resetPreview();
+        return;
+      }
+      if (!file.type || file.type.indexOf("image/") !== 0) {
+        showError("Selecione um arquivo de imagem (WebP, PNG ou JPG).");
+        imageInput.value = "";
+        resetPreview();
+        return;
+      }
+      if (file.size > 4 * 1024 * 1024) {
+        showError("A imagem deve ter no máximo 4 MB.");
+        imageInput.value = "";
+        resetPreview();
+        return;
+      }
+      previewUrl = URL.createObjectURL(file);
+      S.qs("#image-preview-img").src = previewUrl;
+      S.qs("#image-preview-meta").textContent = file.name + " · " + Math.ceil(file.size / 1024) + " KB";
+      preview.hidden = false;
     });
   }
 

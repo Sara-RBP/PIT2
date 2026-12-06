@@ -35,6 +35,7 @@
           <a class="btn primary" href="#sabores">Ver sabores</a>
           <a class="btn ghost" href="/pedido">Consultar pedido</a>
         </div>
+        <span class="open-badge" id="store-status" hidden></span>
         <p class="hero-note" id="store-hours">Segunda a sábado, 09:00–18:00. Domingo fechado.</p>
       </div>
       <div class="hero-art" aria-hidden="true">
@@ -56,6 +57,9 @@
           <select id="category-filter">
             <option value="">Todas as categorias</option>
           </select>
+          <label class="filter-check">
+            <input id="only-available" type="checkbox"> Só disponíveis
+          </label>
         </div>
       </div>
 

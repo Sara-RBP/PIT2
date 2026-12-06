@@ -137,6 +137,10 @@ code { font-family: "DejaVu Sans Mono", monospace; font-size: .85em; background:
 .hero p { color: var(--gray-700); max-width: 570px; font-size: 1.02rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 14px; }
 .hero-note { font-size: .84rem; color: var(--gray-500); }
+.open-badge { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 6px 12px; font-size: .78rem; font-weight: 700; margin-bottom: 10px; }
+.open-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.open-badge.is-open { background: var(--green-100); color: var(--green-600); }
+.open-badge.is-closed { background: var(--red-100); color: var(--red-600); }
 .hero-art { position: relative; min-height: 340px; border-radius: 28px; background: linear-gradient(145deg, #f7dfe1, #f5ead9 60%, #ead6c2); overflow: hidden; box-shadow: var(--shadow-soft); }
 .hero-art::before { content: ""; position: absolute; width: 300px; height: 300px; border-radius: 50%; background: rgba(255, 255, 255, .45); top: -70px; right: -60px; }
 .hero-art::after { content: ""; position: absolute; width: 180px; height: 180px; border-radius: 50%; background: rgba(233, 167, 174, .18); bottom: -50px; left: -40px; }
@@ -161,6 +165,8 @@ code { font-family: "DejaVu Sans Mono", monospace; font-size: .85em; background:
 }
 .filters input { width: 210px; }
 .filters input:focus, .filters select:focus { border-color: var(--brown-400); box-shadow: 0 0 0 3px rgba(169, 124, 90, .15); }
+.filter-check { display: inline-flex; align-items: center; gap: 7px; font-size: .9rem; color: var(--gray-700); padding: 0 4px; white-space: nowrap; cursor: pointer; }
+.filters .filter-check input { width: auto; padding: 0; border: 0; background: transparent; box-shadow: none; accent-color: var(--brown-700); }
 .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .product-card { background: var(--white); border: 1px solid var(--cream-300); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 6px 20px rgba(59, 36, 23, .04); transition: transform .18s ease, box-shadow .18s ease; }
 .product-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-soft); }
@@ -271,6 +277,7 @@ legend { font-weight: 800; font-size: .98rem; padding: 0 6px; color: var(--brown
 .pix-box { background: var(--white); border: 1px dashed var(--brown-300); border-radius: 10px; padding: 12px; font-size: .84rem; }
 .pix-box code { display: block; margin: 4px 0; word-break: break-all; }
 .pix-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.order-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .secure { font-size: .78rem; color: var(--green-600); background: var(--green-100); border-radius: 999px; padding: 6px 11px; font-weight: 700; }
 
 /* -------------------------------- Order --------------------------------- */
@@ -346,6 +353,25 @@ legend { font-weight: 800; font-size: .98rem; padding: 0 6px; color: var(--brown
   .page-head { flex-direction: column; align-items: flex-start; }
   .order-meta { grid-template-columns: 1fr; }
   .site-footer .container { flex-direction: column; align-items: flex-start; }
+}
+
+/* -------------------------------- Print --------------------------------- */
+@media print {
+  .site-header,
+  .site-footer,
+  .no-print,
+  .page-head,
+  #lookup-card,
+  #catalog-status,
+  .toast-stack { display: none !important; }
+  body { background: #fff; }
+  .container { width: 100%; }
+  main { padding: 0; }
+  .order-wrap { display: block; padding: 0; }
+  .order-card { border: 0; padding: 0; }
+  .order-card > .alert { display: none !important; }
+  .order-meta div { border: 1px solid #ccc; }
+  .pix-box { break-inside: avoid; }
 }
 
 @media (prefers-reduced-motion: reduce) {
