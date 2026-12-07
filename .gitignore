@@ -37,7 +37,6 @@ pgdata/
 # Materiais de entrada do PIT (não versionados)
 /INSTRUÇÕES PIT 2.pdf
 /PIT 1 *.pdf
-/relatório PIT 2.docx
 
 # Editores
 .vscode/
