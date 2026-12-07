@@ -11,7 +11,7 @@ Loja de cupcakes gourmet com entrega em Araucária/PR, pagamento via PIX manual 
 
 - **Situação 1 — entregue:** planejamento revisado, UML (19 diagramas), banco (12 tabelas), dicionário de dados e IHC em [`documentação/situacao-1/`](documentação/situacao-1/).
 - **Situação 2 — entregue:** back-end Flask (MVC), front-end puro (HTML/CSS/JS), 55 testes automatizados e manual em [`situacao-2/`](situacao-2/). Deploy: front-end na Vercel, back-end (somente API, `SERVE_FRONTEND=0`) no Railway e banco + imagens no Supabase — configuração em `railway.toml` e `nixpacks.toml`.
-- **Situação 3 — em coleta:** laudo de qualidade (modelo) para a avaliação com cinco colegas em [`documentação/situacao-3/`](documentação/situacao-3/).
+- **Situação 3 — em finalização:** laudo de qualidade preenchido e consolidação das cinco avaliações em [`documentação/situacao-3/`](documentação/situacao-3/), com evidências antes/depois das melhorias em [`documentação/MELHORIAS/`](documentação/MELHORIAS/); vídeo de validação e relatório final pendentes.
 
 | Item | Onde encontrar |
 |---|---|
@@ -25,6 +25,7 @@ Loja de cupcakes gourmet com entrega em Araucária/PR, pagamento via PIX manual 
 | Implementação (Situação 2) | [`situacao-2/backend/`](situacao-2/backend/), [`situacao-2/frontend/`](situacao-2/frontend/) e [`situacao-2/tests/`](situacao-2/tests/) |
 | Manual do usuário/admin | [`documentação/situacao-2/manual-usuario.pdf`](documentação/situacao-2/manual-usuario.pdf) |
 | Evidências dos testes (Situação 2) | [`documentação/evidencias/`](documentação/evidencias/) e [`situacao-2/evidencias/`](situacao-2/evidencias/README.md) |
+| Evidências das melhorias (Situação 3) | [`documentação/MELHORIAS/`](documentação/MELHORIAS/) (antes/depois das cinco melhorias) |
 | Laudo de qualidade (Situação 3) | [`documentação/situacao-3/laudo-qualidade-modelo.docx`](documentação/situacao-3/laudo-qualidade-modelo.docx) |
 
 ## Visão do produto
@@ -41,13 +42,14 @@ Loja de cupcakes gourmet com entrega em Araucária/PR, pagamento via PIX manual 
 .
 ├── documentação/
 │   ├── evidencias/             # Capturas, protótipo e log dos testes
+│   ├── MELHORIAS/              # Evidências antes/depois das cinco melhorias
 │   ├── pit1-atualizado/        # Artefatos do PIT 1 revisados
 │   ├── situacao-1/             # Planejamento revisado, UML, banco e IHC
 │   │   ├── banco/              # Schema, seed, modelos de dados e dicionário
 │   │   ├── ihc/                # Mapa conceitual e protótipo navegável
 │   │   └── uml/                # 19 diagramas UML (PlantUML + SVG/PNG)
 │   ├── situacao-2/             # Manual do usuário e do administrador
-│   └── situacao-3/             # Laudo de qualidade (modelo)
+│   └── situacao-3/             # Laudo de qualidade e consolidação de opiniões
 ├── situacao-2/                 # Implementação
 │   ├── backend/                # API MVC, serviços, auth, rate limit, uploads
 │   ├── frontend/               # Páginas públicas e painel admin (HTML/CSS/JS puros)
@@ -81,8 +83,8 @@ O painel administrativo exibirá o aviso: **“Configure os dados reais de PIX e
 
 ## Situação 2 e 3
 
-O código da Situação 2 fica em `situacao-2/` (backend, frontend, testes e manual), com o manual também em `documentação/situacao-2/`. O modelo de laudo da Situação 3 fica em `documentação/situacao-3/`.
+O código da Situação 2 fica em `situacao-2/` (backend, frontend, testes e manual), com o manual também em `documentação/situacao-2/`. O laudo de qualidade da Situação 3 fica em `documentação/situacao-3/`.
 
 ## Licença e uso
 
-Projeto acadêmico. As imagens do catálogo foram geradas por IA para fins demonstrativos.
+Projeto acadêmico.
